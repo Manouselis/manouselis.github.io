@@ -5,7 +5,9 @@
       const frame = document.createElement('iframe');
       frame.src = button.dataset.embed;
       frame.title = button.dataset.title;
-      frame.referrerPolicy = 'no-referrer';
+      frame.referrerPolicy = new URL(frame.src).hostname === 'www.youtube-nocookie.com'
+        ? 'strict-origin-when-cross-origin'
+        : 'no-referrer';
       frame.allow = 'fullscreen; picture-in-picture';
       frame.allowFullscreen = true;
       button.insertAdjacentElement('afterend', frame);

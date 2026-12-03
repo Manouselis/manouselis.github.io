@@ -190,6 +190,7 @@ section[id], #main { scroll-margin-top: 1rem; }
 .gallery-item .media-credit { font-size: .875rem; color: var(--dim); }
 .published-media { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }
 .published-media iframe { width: 100%; min-height: 31rem; border: 0; background: var(--bg); }
+.published-media iframe[src^="https://www.youtube-nocookie.com/"] { aspect-ratio: 16 / 9; min-height: 0; }
 .published-play { min-height: 2.75rem; padding: .35rem .7rem; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; cursor: pointer; }
 .published-play:hover { border-color: var(--accent); }
 .gallery-illustration { position: relative; }
