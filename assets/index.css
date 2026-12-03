@@ -14,7 +14,7 @@
 .site-header { background: var(--bg); }
 .brand-mark { display: none; }
 .header-inner { min-height: 3.75rem; }
-.index-intro { display: grid; grid-template-columns: minmax(0, 4fr) minmax(9rem, 1fr); align-items: end; gap: 1rem 2rem; padding-block: clamp(2.9rem, 7vw, 5.8rem) clamp(2rem, 5vw, 4rem); }
+.index-intro { display: grid; grid-template-columns: minmax(0, 4fr) minmax(9rem, 1fr); align-items: start; gap: 1rem 2rem; padding-block: clamp(2.9rem, 7vw, 5.8rem) clamp(2rem, 5vw, 4rem); }
 .index-intro h1, .case-hero h1 { font: 400 clamp(2.7rem, 7.2vw, 6rem)/.98 var(--serif); letter-spacing: -.059em; }
 .index-intro .hero-role { margin: 1rem 0 .45rem; }
 .index-summary { max-width: 42rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.2rem); }
@@ -43,7 +43,7 @@
 .button:hover { background: #10392e; border-color: #10392e; }
 .skip-link { background: var(--text); color: var(--bg); }
 @media (max-width: 49rem) {
-  .index-intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .index-intro { grid-template-columns: minmax(0, 1fr); }
   .index-contents { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
   .section-heading { align-items: flex-start; }
   .project-card.has-image { grid-template-columns: minmax(0, 1fr) minmax(5rem, 27%); gap: .7rem; }

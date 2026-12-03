@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manouselis.github.io/sitemap.xml
