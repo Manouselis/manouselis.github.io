@@ -18,11 +18,14 @@
 .index-intro h1, .case-hero h1 { font: 400 clamp(2.7rem, 7.2vw, 6rem)/.98 var(--serif); letter-spacing: -.059em; }
 .index-intro .hero-role { margin: 1rem 0 .45rem; }
 .index-summary { max-width: 42rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.2rem); }
-.index-contents { display: grid; border-top: 1px solid var(--line); }
+.index-contents { display: grid; margin-block-start: .8rem; border-top: 1px solid var(--line); }
 .index-contents a { display: flex; align-items: center; min-height: 2.75rem; }
 .section { padding-block: clamp(2rem, 4.5vw, 3.85rem); }
 .section-heading { align-items: baseline; margin-bottom: .95rem; }
 .section-heading h2, .experience-section h2, .contact-inner h2, .case-story h2 { font: 400 clamp(1.85rem, 3.6vw, 3rem)/1.07 var(--serif); letter-spacing: -.035em; }
+.work-toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .55rem 1.5rem; padding-block-start: .2rem; margin-block-end: 1.15rem; }
+.work-toolbar .project-filters { margin: 0; }
+.work-toolbar p { color: var(--muted); text-align: right; }
 .project-grid, .grid-two { display: block; border-bottom: 1px solid var(--line); }
 .project-card { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.15rem 0; background: transparent; }
 .project-card.has-image { grid-template-columns: minmax(0, 1fr) minmax(7rem, 24%); }
@@ -46,6 +49,8 @@
   .index-intro { grid-template-columns: minmax(0, 1fr); }
   .index-contents { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
   .section-heading { align-items: flex-start; }
+  .work-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .work-toolbar p { text-align: left; }
   .project-card.has-image { grid-template-columns: minmax(0, 1fr) minmax(5rem, 27%); gap: .7rem; }
 }
 
@@ -61,7 +66,6 @@ html:has(.version-index) { scroll-padding-top: 4.65rem; }
 .intro-cv { min-height: 2.75rem; margin-top: .35rem; }
 .related-work { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-size: .925rem; font-weight: 580; }
 .contact-inner .hero-actions { flex-wrap: wrap; gap: .55rem .85rem; }
-.project-filters { padding-block-start: .2rem; }
 .project-filters button { display: inline-flex; align-items: center; gap: .45rem; border-color: var(--line); color: var(--text); }
 .project-filters button[aria-pressed="true"] { background: #e2eee8; border-color: var(--accent); color: var(--accent); }
 .filter-count { font-size: .78rem; font-variant-numeric: tabular-nums; color: var(--muted); }
