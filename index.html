@@ -29,12 +29,15 @@
         <span class="brand-mark" aria-hidden="true">PM</span>
         <span>Pantelis Manouselis<span class="visually-hidden"> home</span></span>
       </a>
-      <nav class="site-nav" aria-label="Primary"><a href="./#work">Projects</a><a href="./#research">Research</a><a href="./#skills">Skills</a><a href="./#experience">Experience</a><a href="./#education">Education</a><a href="./#contact">Contact</a></nav>
+      <nav class="site-nav" aria-label="Primary" data-section-nav><a href="./#work">Projects</a><a href="./#research">Research</a><a href="./#skills">Skills</a><a href="./#experience">Experience</a><a href="./#education">Education</a><a href="./#contact">Contact</a></nav>
+      <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Primary" data-section-nav><a href="./#work">Projects</a><a href="./#research">Research</a><a href="./#skills">Skills</a><a href="./#experience">Experience</a><a href="./#education">Education</a><a href="./#contact">Contact</a></nav></details>
     </div>
   </header>
   <main id="main" tabindex="-1">
   <section class="shell index-intro" aria-labelledby="home-title">
-    <div><h1 id="home-title"><span>Pantelis</span> <span>Manouselis</span></h1><p class="hero-role">Robotics Software Engineer</p><p class="index-summary">I build software that helps robots see and navigate. My work spans perception, sensor integration, and ROS 2 navigation, from simulation to tests on physical robots.</p></div>
+    <div><h1 id="home-title"><span>Pantelis</span> <span>Manouselis</span></h1><p class="hero-role">Robotics Software Engineer</p><p class="index-summary">I build software that helps robots see and navigate. My work spans perception, sensor integration, and ROS 2 navigation, from simulation to tests on physical robots.</p>
+      <a class="text-link intro-cv" href="./media/pantelis-manouselis-cv.pdf" download>Download CV</a>
+    </div>
     <nav class="index-contents" aria-label="Portfolio index"><a href="#work">Professional work</a><a href="#research">Thesis research</a><a href="#contact">Get in touch</a></nav>
   </section>
 
@@ -42,48 +45,57 @@
 
   <section id="work" class="shell section" aria-labelledby="work-title">
     <header class="section-heading" data-reveal><h2 id="work-title">Professional work</h2><p>Applied robotics at Saxion and RIWO Engineering.</p></header>
-    
-    <div class="project-grid"><article class="project-card has-image" data-project data-domain="Navigation Perception">
+    <div class="project-filters" data-filters hidden aria-label="Filter projects by topic" role="group">
+      <button type="button" data-filter="all" aria-pressed="true">All projects <span class="filter-count">6</span></button><button type="button" data-filter="navigation" aria-pressed="false">Navigation <span class="filter-count">3</span></button><button type="button" data-filter="perception" aria-pressed="false">Perception <span class="filter-count">4</span></button><button type="button" data-filter="education" aria-pressed="false">Education <span class="filter-count">1</span></button>
+      <span class="visually-hidden" data-filter-status role="status"></span>
+    </div>
+    <div class="project-grid"><article class="project-card has-image" data-project data-domain="navigation perception">
     <div class="card-visual"><img src="./media/charisma-field.webp" srcset="./media/charisma-field-480.webp 480w, ./media/charisma-field.webp 960w" sizes="(max-width: 40rem) 36vw, 25vw" alt="" loading="lazy" decoding="async"></div>
     <div class="card-copy">
       <p class="meta">Saxion · SMART Research Group</p>
       <h3><a class="project-link" href="./work/charisma/">CHARISMA</a></h3>
       <p>On Boston Dynamics Spot, I connected inspection areas to ROS 2 coverage routes and adapted road and sidewalk segmentation to the robot’s cameras.</p>
+      <p class="project-domains">Navigation · Perception</p>
     </div>
-  </article><article class="project-card" data-project data-domain="Perception">
+  </article><article class="project-card" data-project data-domain="perception">
     
     <div class="card-copy">
       <p class="meta">Saxion · Unitree G1</p>
       <h3><a class="project-link" href="./work/beethoven-chip/">Beethoven CHIP</a></h3>
       <p>On Aletta, a Unitree G1, I aligned robot state and RGB-D data and built a local interface for visual questions and scene descriptions.</p>
+      <p class="project-domains">Perception</p>
     </div>
-  </article><article class="project-card" data-project data-domain="Perception">
+  </article><article class="project-card" data-project data-domain="perception">
     
     <div class="card-copy">
       <p class="meta">Saxion · Applied research</p>
       <h3><a class="project-link" href="./work/purple-nectar/">Purple NECtar · CHASER</a></h3>
       <p>I developed the vision stack and worked on combining camera detections with other measurements in the team’s vehicle-inspection prototype.</p>
+      <p class="project-domains">Perception</p>
     </div>
-  </article><article class="project-card" data-project data-domain="Education Perception">
+  </article><article class="project-card" data-project data-domain="education perception">
     
     <div class="card-copy">
       <p class="meta">Saxion · Education collaboration</p>
       <h3><a class="project-link" href="./work/agribrain/">AgriBrain</a></h3>
       <p>With Aeres Hogeschool, I helped design a practical computer-vision curriculum that connects a detection to a robot’s next decision.</p>
+      <p class="project-domains">Education · Perception</p>
     </div>
-  </article><article class="project-card" data-project data-domain="Navigation">
+  </article><article class="project-card" data-project data-domain="navigation">
     
     <div class="card-copy">
       <p class="meta">RIWO Engineering · Internship</p>
       <h3><a class="project-link" href="./work/riwo-navigation/">Agricultural AGV navigation</a></h3>
       <p>I developed ROS 2 and Nav2 navigation software for a Trioliet agricultural automated guided vehicle.</p>
+      <p class="project-domains">Navigation</p>
     </div>
-  </article><article class="project-card has-image" data-project data-domain="Navigation">
+  </article><article class="project-card has-image" data-project data-domain="navigation">
     <div class="card-visual"><img src="./media/buscan-waypoint.webp" srcset="./media/buscan-waypoint-480.webp 480w, ./media/buscan-waypoint.webp 960w" sizes="(max-width: 40rem) 36vw, 25vw" alt="" loading="lazy" decoding="async"></div>
     <div class="card-copy">
       <p class="meta">Saxion · Aerial robotics</p>
       <h3><a class="project-link" href="./work/buscan/">BUSCAN</a></h3>
       <p>I developed an Android-to-ROS 2 bridge for camera video, gimbal data, and telemetry, and contributed to waypoint tooling and field trials.</p>
+      <p class="project-domains">Navigation</p>
     </div>
   </article></div>
   </section>
@@ -96,6 +108,7 @@
       <p class="meta">MSc thesis · University of Twente · AUTOASSESS</p>
       <h3><a class="project-link" href="./work/multirotor-thesis/">Aerodynamic interference in multirotor flight</a></h3>
       <p>I combined physics and machine learning to model multirotor aerodynamic interference, then evaluated the model on stationary laboratory data.</p>
+      
     </div>
   </article><article class="project-card" data-project data-domain="">
     
@@ -103,6 +116,7 @@
       <p class="meta">Diploma thesis · Aristotle University of Thessaloniki</p>
       <h3><a class="project-link" href="./work/transportation-thesis/">Transportation-mode recognition</a></h3>
       <p>I compared early and late fusion of smartphone motion and location data for classifying transportation modes.</p>
+      
     </div>
   </article></div>
   </section>
@@ -112,15 +126,19 @@
     <div class="skills-grid"><article class="skill-card" data-reveal>
       <h3>Robot navigation</h3><p>Planning and behaviour on mobile robots, from simulated routes to field tests.</p>
       <ul class="tools-list" aria-label="Tools and methods"><li>ROS 2</li><li>Nav2</li><li>C++</li><li>Python</li><li>Gazebo</li></ul>
+      <a class="related-work" href="./work/riwo-navigation/">See AGV navigation</a>
     </article><article class="skill-card" data-reveal>
       <h3>Perception and sensor fusion</h3><p>Camera and depth processing, semantic segmentation and combining sensor data.</p>
       <ul class="tools-list" aria-label="Tools and methods"><li>OpenCV</li><li>RGB-D</li><li>LiDAR</li><li>Sensor fusion</li></ul>
+      <a class="related-work" href="./work/beethoven-chip/">See perception on Unitree G1</a>
     </article><article class="skill-card" data-reveal>
       <h3>Hardware integration</h3><p>Bring-up, diagnostics and testing on embedded Linux and physical robots.</p>
       <ul class="tools-list" aria-label="Tools and methods"><li>NVIDIA Jetson</li><li>Linux</li><li>RViz</li><li>Bash</li><li>Git</li></ul>
+      <a class="related-work" href="./work/charisma/">See hardware integration on Spot</a>
     </article><article class="skill-card" data-reveal>
       <h3>Modelling and UAVs</h3><p>Multirotor modelling, analysis of lab data, and UAV mission planning.</p>
       <ul class="tools-list" aria-label="Tools and methods"><li>MATLAB</li><li>PX4</li><li>DJI Mobile SDK</li></ul>
+      <a class="related-work" href="./work/buscan/">See the DJI to ROS 2 bridge</a>
     </article></div>
   </section>
 
@@ -132,6 +150,7 @@
       <p class="meta">Public software · Geospatial analysis</p>
       <h3><a class="project-link" href="./work/ease/">EASE Sediment Volume Explorer</a></h3>
       <p>Explore the surveyed bed of a Dutch canal, compare it with a reference surface, and inspect the calculated volume and coverage.</p>
+      
     </div>
   </article><article class="project-card has-image" data-project data-domain="">
     <div class="card-visual"><img src="./media/codex-dashboard.webp" srcset="./media/codex-dashboard-480.webp 480w, ./media/codex-dashboard.webp 960w" sizes="(max-width: 40rem) 36vw, 25vw" alt="" loading="lazy" decoding="async"></div>
@@ -139,6 +158,7 @@
       <p class="meta">Public software · Desktop tooling</p>
       <h3><a class="project-link" href="./work/codex-auto-resume/">Codex Auto-Resume</a></h3>
       <p>Queue selected Codex conversations for continuation after included usage resets, with recovery status and a timeline for each chat.</p>
+      
     </div>
   </article></div>
   </section>
@@ -146,47 +166,52 @@
   <div class="shell section experience-section">
     <section id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title" data-reveal>Experience</h2><ol class="timeline"><li data-reveal>
-      <img class="timeline-logo" src="./media/saxion-logo.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div class="timeline-mark"><img class="timeline-logo" src="./media/saxion-logo.webp" alt="" width="38" height="28" loading="lazy" decoding="async"></div>
       <div class="timeline-entry">
-        <p class="meta">Feb 2025 to present</p>
         <h3>Research Engineer for Robotic Systems</h3>
         <p class="timeline-organisation">Saxion University of Applied Sciences</p>
+        <p class="meta">Feb 2025 to present</p>
         <p class="timeline-detail">Develop and test ROS 2 navigation and perception on Boston Dynamics Spot and Unitree G1. Integrate cameras, robot state and Jetson computers on the platforms.</p>
+        <a class="related-work" href="./work/charisma/">Spot navigation project</a>
       </div>
     </li><li data-reveal>
-      <img class="timeline-logo" src="./media/university-of-twente-logo.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div class="timeline-mark"><img class="timeline-logo" src="./media/university-of-twente-logo.webp" alt="" width="38" height="28" loading="lazy" decoding="async"></div>
       <div class="timeline-entry">
-        <p class="meta">Sep 2023 to May 2024</p>
         <h3>Data Science Teaching Assistant</h3>
         <p class="timeline-organisation">University of Twente</p>
+        <p class="meta">Sep 2023 to May 2024</p>
         <p class="timeline-detail">Supported teaching in Python, computer vision and time-series analysis.</p>
+        
       </div>
     </li><li data-reveal>
-      <img class="timeline-logo" src="./media/riwo-logo.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div class="timeline-mark"><img class="timeline-logo" src="./media/riwo-logo.webp" alt="" width="38" height="28" loading="lazy" decoding="async"></div>
       <div class="timeline-entry">
-        <p class="meta">Sep to Dec 2023</p>
         <h3>Robotics Engineer</h3>
         <p class="timeline-organisation">RIWO</p>
+        <p class="meta">Sep to Dec 2023</p>
         <p class="timeline-detail">Developed ROS 2 and Nav2 navigation for a Trioliet cattle-feeding AGV, including LiDAR integration, collision monitoring and dynamic waypoints.</p>
+        <a class="related-work" href="./work/riwo-navigation/">AGV navigation project</a>
       </div>
     </li></ol>
     </section>
     <section id="education" aria-labelledby="education-title">
       <h2 id="education-title" data-reveal>Education</h2><ol class="timeline"><li data-reveal>
-      <img class="timeline-logo" src="./media/university-of-twente-logo.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div class="timeline-mark"><img class="timeline-logo" src="./media/university-of-twente-logo.webp" alt="" width="38" height="28" loading="lazy" decoding="async"></div>
       <div class="timeline-entry">
-        <p class="meta">Sep 2022 to Nov 2024</p>
         <h3>M.Sc. Robotics</h3>
         <p class="timeline-organisation">University of Twente</p>
+        <p class="meta">Sep 2022 to Nov 2024</p>
         <p class="timeline-detail">Cum laude. Specialized in Algorithms and Software AI.</p>
+        <a class="related-work" href="./work/multirotor-thesis/">Multirotor modelling thesis</a>
       </div>
     </li><li data-reveal>
-      <img class="timeline-logo" src="./media/aristotle-university-logo.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div class="timeline-mark"><img class="timeline-logo" src="./media/aristotle-university-logo.webp" alt="" width="38" height="28" loading="lazy" decoding="async"></div>
       <div class="timeline-entry">
-        <p class="meta">Oct 2016 to Dec 2021</p>
         <h3>M.Eng. Electrical and Computer Engineer (Integrated Master of Engineering)</h3>
         <p class="timeline-organisation">Aristotle University of Thessaloniki (AUTH)</p>
+        <p class="meta">Oct 2016 to Dec 2021</p>
         <p class="timeline-detail">Graduated with highest honors. Specialized in Control and AI.</p>
+        <a class="related-work" href="./work/transportation-thesis/">Transportation-mode recognition thesis</a>
       </div>
     </li></ol>
     </section>

@@ -20,17 +20,79 @@
     const buttons = Array.from(filter.querySelectorAll('[data-filter]'));
     const status = filter.querySelector('[data-filter-status]');
     filter.hidden = false;
-    filter.addEventListener('click', event => {
-      const choice = event.target.closest('[data-filter]');
-      if (!choice) return;
-      const selection = choice.dataset.filter;
-      for (const button of buttons) button.setAttribute('aria-pressed', String(button === choice));
+    function select(selection) {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === selection));
       for (const card of cards) {
         card.hidden = selection !== 'all' && !card.dataset.domain.split(' ').includes(selection);
       }
       const shown = cards.filter(card => !card.hidden).length;
       status.textContent = shown + (shown === 1 ? ' project shown' : ' projects shown');
+    }
+    function readSelection() {
+      const requested = new URLSearchParams(location.search).get('focus');
+      select(buttons.some(button => button.dataset.filter === requested) ? requested : 'all');
+    }
+    readSelection();
+    window.addEventListener('popstate', readSelection);
+    filter.addEventListener('click', event => {
+      const choice = event.target.closest('[data-filter]');
+      if (!choice) return;
+      const selection = choice.dataset.filter;
+      const url = new URL(location.href);
+      if (selection === 'all') url.searchParams.delete('focus');
+      else url.searchParams.set('focus', selection);
+      if (url.href !== location.href) history.replaceState(null, '', url.href);
+      select(selection);
     });
+  }
+
+  const menu = document.querySelector('.mobile-nav');
+  if (menu) {
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  }
+
+  const cleanPath = value => value.replace(/index\.html$/, '');
+  const sectionNavs = Array.from(document.querySelectorAll('[data-section-nav]')).map(nav => {
+    return Array.from(nav.querySelectorAll('a[href]')).flatMap(link => {
+      if (!link.hash || cleanPath(link.pathname) !== cleanPath(location.pathname)) return [];
+      const target = document.getElementById(link.hash.slice(1));
+      return target ? [{ link, target }] : [];
+    });
+  }).filter(entries => entries.length);
+  if (sectionNavs.length) {
+    const header = document.querySelector('.site-header');
+    let navigationFrame = 0;
+    function markCurrentSection() {
+      navigationFrame = 0;
+      const threshold = Math.max(100, header.getBoundingClientRect().bottom + 28);
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 3;
+      for (const entries of sectionNavs) {
+        const anchor = entries.find(({ link }) => link.hash === location.hash);
+        let active = atBottom ? entries.at(-1) : entries.findLast(({ target }) => target.getBoundingClientRect().top <= threshold);
+        // Experience and education share a row on wide screens.
+        if (anchor && active && Math.abs(anchor.target.getBoundingClientRect().top - active.target.getBoundingClientRect().top) < 4) {
+          active = anchor;
+        }
+        for (const entry of entries) {
+          if (entry === active) entry.link.setAttribute('aria-current', 'location');
+          else entry.link.removeAttribute('aria-current');
+        }
+      }
+    }
+    function scheduleNavigation() {
+      if (!navigationFrame) navigationFrame = requestAnimationFrame(markCurrentSection);
+    }
+    window.addEventListener('scroll', scheduleNavigation, { passive: true });
+    window.addEventListener('resize', scheduleNavigation, { passive: true });
+    window.addEventListener('hashchange', scheduleNavigation);
+    markCurrentSection();
   }
 
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');

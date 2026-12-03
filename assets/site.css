@@ -146,9 +146,10 @@ section[id], #main { scroll-margin-top: 1rem; }
 .skill-card > p, .timeline-detail { color: var(--muted); margin-top: .3rem; }
 .skill-card .tools-list { margin-top: .65rem; }
 .timeline { list-style: none; padding: 0; margin: 1rem 0 0; }
-.timeline li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: start; gap: .9rem; padding-block: 1rem; border-top: 1px solid var(--line); }
-.timeline-logo { display: block; width: 3.5rem; height: 3.5rem; object-fit: contain; border-radius: .2rem; background: #fff; }
-.timeline-entry .meta { margin-bottom: .3rem; }
+.timeline li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); align-items: start; gap: .75rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.timeline-mark { display: grid; place-items: center; width: 2.8rem; height: 2.25rem; border: 1px solid #d5ddd6; border-radius: .25rem; background: #fff; }
+.timeline-logo { display: block; width: 2.375rem; height: 1.75rem; object-fit: contain; }
+.timeline-entry .meta { margin-top: .15rem; }
 .timeline-organisation { margin-top: .25rem; font-weight: 600; }
 .timeline-detail { line-height: 1.5; }
 .contact-section { background: #202620; border-block: 1px solid var(--line); }
