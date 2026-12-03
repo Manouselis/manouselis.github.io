@@ -141,13 +141,16 @@ section[id], #main { scroll-margin-top: 1rem; }
 .story-step .text-link { justify-self: start; }
 
 .skills-grid, .experience-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
-.skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.skills-grid > div { border-top: 1px solid var(--line); padding-block: .9rem; }
-.skills-grid dt { font-weight: 650; font-size: 1.28rem; }
-.skills-grid dd { color: var(--muted); margin-top: .25rem; }
+.skill-card { border-top: 1px solid var(--line); padding-block: .85rem; }
+.skill-card h3, .timeline-entry h3 { font-size: 1.2rem; line-height: 1.25; }
+.skill-card > p, .timeline-detail { color: var(--muted); margin-top: .3rem; }
+.skill-card .tools-list { margin-top: .65rem; }
 .timeline { list-style: none; padding: 0; margin: 1rem 0 0; }
-.timeline li { display: grid; gap: .12rem; padding-block: .8rem; border-top: 1px solid var(--line); }
-.timeline li > span:not(.meta) { color: var(--muted); }
+.timeline li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: start; gap: .9rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.timeline-logo { display: block; width: 3.5rem; height: 3.5rem; object-fit: contain; border-radius: .2rem; background: #fff; }
+.timeline-entry .meta { margin-bottom: .3rem; }
+.timeline-organisation { margin-top: .25rem; font-weight: 600; }
+.timeline-detail { line-height: 1.5; }
 .contact-section { background: #202620; border-block: 1px solid var(--line); }
 .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: clamp(2.8rem, 6vw, 6rem); }
 .contact-inner p { margin-top: .6rem; }
@@ -237,7 +240,7 @@ section[id], #main { scroll-margin-top: 1rem; }
 @media (max-width: 49rem) {
   .shell { width: calc(100% - 2.5rem); }
   .header-inner { flex-direction: column; align-items: flex-start; padding-top: .75rem; gap: .15rem; }
-  .site-nav { width: 100%; justify-content: space-between; gap: .55rem; }
+  .site-nav { width: 100%; flex-wrap: wrap; gap: 0 .85rem; }
   .hero-content { min-height: clamp(28rem, 68svh, 42rem); }
   .hero h1 { font-size: clamp(3.45rem, 14vw, 7rem); line-height: .9; }
   .hero-bottom, .section-heading, .contact-inner { flex-direction: column; align-items: flex-start; }

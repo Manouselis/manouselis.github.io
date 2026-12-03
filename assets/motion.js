@@ -143,7 +143,7 @@
     preference.addEventListener('change', schedule);
   }
 
-  if (document.body.classList.contains('version-cinema') && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -156,6 +156,6 @@
         observer.unobserve(entry.target);
       }
     }, { threshold: .12 });
-    for (const heading of document.querySelectorAll('[data-reveal]')) observer.observe(heading);
+    for (const item of document.querySelectorAll('[data-reveal]')) observer.observe(item);
   }
 })();
