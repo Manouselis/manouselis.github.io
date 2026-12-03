@@ -165,9 +165,11 @@ section[id], #main { scroll-margin-top: 1rem; }
 .case-hero h1 { font-size: clamp(2.65rem, 6.15vw, 7rem); line-height: .93; letter-spacing: -.063em; margin-block: .45rem .7rem; overflow-wrap: anywhere; }
 .case-subtitle { max-width: 36rem; color: var(--muted); font-size: clamp(1.13rem, 2vw, 1.5rem); }
 .case-cover { width: 100%; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
-.case-cover > div { aspect-ratio: 1.75; background: #0c0f0d; }
+.case-cover:not(.case-player) > div { aspect-ratio: 1.75; background: #0c0f0d; }
 .case-cover img { height: 100%; object-fit: contain; }
 .case-cover figcaption { padding: .5rem .85rem; font-size: .875rem; color: var(--muted); }
+.case-player video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0c0f0d; }
+.case-player figcaption p { margin-block-start: .2rem; }
 .case-layout { display: grid; grid-template-columns: minmax(9rem, .36fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 4rem); padding-block: 2.65rem; }
 .case-index nav { display: grid; align-content: start; position: sticky; top: 1rem; border-top: 1px solid var(--line); }
 .case-index nav a { min-height: 2.75rem; display: flex; align-items: center; border-bottom: 1px solid var(--line); color: var(--muted); text-decoration: none; }
@@ -187,7 +189,7 @@ section[id], #main { scroll-margin-top: 1rem; }
 .gallery-item img, .gallery-item video, .gallery-illustration { aspect-ratio: 16 / 9; object-fit: contain; background: #0c0f0d; }
 .gallery-item figcaption { padding: .75rem 1rem 1rem; }
 .gallery-item figcaption p { margin: .2rem 0 0; font-size: .95rem; }
-.gallery-item .media-credit { font-size: .875rem; color: var(--dim); }
+.gallery-item .media-credit, .case-player .media-credit { font-size: .875rem; color: var(--dim); }
 .published-media { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }
 .published-media iframe { width: 100%; min-height: 31rem; border: 0; background: var(--bg); }
 .published-media iframe[src^="https://www.youtube-nocookie.com/"] { aspect-ratio: 16 / 9; min-height: 0; }

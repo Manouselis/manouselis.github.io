@@ -34,7 +34,7 @@
 .case-hero { background: #e9eee8; }
 .case-hero .case-hero-inner { align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
 .case-hero .case-subtitle { font-size: 1.18rem; }
-.case-cover, .case-cover > div, .gallery-item img, .gallery-item video { background: #e5ebe5; }
+.case-cover, .case-cover > div, .case-player video, .gallery-item img, .gallery-item video { background: #e5ebe5; }
 .case-layout { grid-template-columns: minmax(0, 1fr); max-width: 55rem; gap: 1.5rem; }
 .case-index nav { display: flex; flex-wrap: wrap; gap: 0 1rem; border-block: 1px solid var(--line); }
 .case-index nav a { border-bottom: 0; text-decoration: underline; }
