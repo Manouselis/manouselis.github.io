@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EPR | Pantelis Manouselis</title>
+  <meta name="description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for indoor and outdoor inspection trials.">
+  <meta name="theme-color" content="#f6f7f4">
+
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EPR | Pantelis Manouselis">
+  <meta property="og:description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for indoor and outdoor inspection trials.">
+  <link rel="canonical" href="https://manouselis.github.io/work/epr/">
+  <meta property="og:url" content="https://manouselis.github.io/work/epr/">
+  <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
+  <meta property="og:image:alt" content="Pantelis Manouselis, Robotics Software Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/favicon-editorial.png">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/instrument-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/index.css">
+  <script defer src="../../assets/motion.js"></script>
+</head>
+<body class="version-index">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">PM</span>
+        <span>Pantelis Manouselis<span class="visually-hidden"> home</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary" data-section-nav><a href="../../#work">Projects</a><a href="../../#research">Research</a><a href="../../#skills">Skills</a><a href="../../#experience">Experience</a><a href="../../#education">Education</a><a href="../../#contact">Contact</a></nav>
+      <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Primary" data-section-nav><a href="../../#work">Projects</a><a href="../../#research">Research</a><a href="../../#skills">Skills</a><a href="../../#experience">Experience</a><a href="../../#education">Education</a><a href="../../#contact">Contact</a></nav></details>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="case-hero has-cover">
+    <div class="shell case-hero-inner">
+      <div>
+        <a class="back-link" href="../../#work">Back to professional work</a>
+        <p class="meta">Saxion · Aerial robotics</p>
+        <h1>EPR</h1>
+        <p class="case-subtitle">Aerial navigation and localization for tree inspection</p>
+
+      </div>
+      <figure class="case-cover case-player" id="gallery"><video controls playsinline loading="lazy" preload="none" poster="../../media/epr-tree-scan.webp" aria-label="Tree scan in the drone dome">
+      <source src="../../media/epr-tree-scan.mp4" type="video/mp4">
+
+      <a href="../../media/epr-tree-scan.mp4">Open Tree scan in the drone dome</a>
+    </video><figcaption><strong>Tree scan in the drone dome</strong><p>The team’s test recording shows the gimbal plan, the wider detection view and the close-up inspection feed.</p>
+    <p class="media-credit">Saxion SMART EPR team. Recording shared by Hojat.</p></figcaption></figure>
+    </div>
+  </section>
+  <div class="shell case-layout">
+    <aside class="case-index">
+      <nav aria-label="On this page" data-section-nav><a href="#gallery">Lead video</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+    </aside>
+    <article class="case-story">
+      <section id="overview"><h2 data-reveal>Overview</h2><p>An inspection aircraft needs a stable position estimate as it moves around a tree. The team used motion capture in the drone dome and needed a different localization setup outdoors.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I implemented waypoint generation and following with the PX4 ROS 2 Interface Library. I tested bounded motion in simulation and simplified an early run on hardware to a straight-line path in the dome.</p><p>I also worked on the coordinate frames and the indoor and outdoor localization configurations. I contributed to field follow-up with the team.</p></section>
+
+      <section id="approach"><h2 data-reveal>Technical approach</h2>
+    <h3>Waypoints and bounded motion</h3><p>I used the PX4 ROS 2 interface to generate and follow inspection waypoints. For an early hardware check, I limited the test to straight-line motion in the dome.</p><h3>Indoor and outdoor localization</h3><p>I worked on the transform tree and estimator setup for indoor motion capture and outdoor GNSS and visual-inertial odometry. I used the GNSS covariance to guard against low-confidence measurements resetting the visual position estimate.</p>
+    <ul class="tools-list" aria-label="Tools and methods"><li>PX4</li><li>ROS 2</li><li>Motion capture</li><li>GNSS</li><li>Visual-inertial odometry</li><li>TF</li></ul>
+  </section>
+      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The team recording shows the gimbal plan alongside the inspection and detection views during a tree-scan test. The team reported false positives in this run. The clip gives context for the navigation work and does not measure waypoint or localization accuracy.</p>
+        <p><a class="text-link" href="#gallery">Watch the lead video</a></p>
+
+      </section>
+
+    </article>
+  </div>
+  <nav class="shell case-navigation" aria-label="More projects">
+    <a class="text-link" rel="prev" href="../../work/buscan/">Previous project · BUSCAN</a>
+    <a class="text-link" rel="next" href="../../work/ifex/">Next project · IFEX</a>
+  </nav>
+</main>
+
+</body>
+</html>

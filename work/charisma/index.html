@@ -6,8 +6,8 @@
   <title>CHARISMA | Pantelis Manouselis</title>
   <meta name="description" content="On Boston Dynamics Spot, I connected inspection areas to ROS 2 coverage routes and adapted road and sidewalk segmentation to the robot’s cameras.">
   <meta name="theme-color" content="#f6f7f4">
-  
-  
+
+
   <meta property="og:type" content="article">
   <meta property="og:title" content="CHARISMA | Pantelis Manouselis">
   <meta property="og:description" content="On Boston Dynamics Spot, I connected inspection areas to ROS 2 coverage routes and adapted road and sidewalk segmentation to the robot’s cameras.">
@@ -44,9 +44,9 @@
         <p class="case-subtitle">Perception and navigation for quadruped inspection</p>
         <a class="text-link case-gallery-link" href="#gallery">See project media</a>
       </div>
-      <figure class="case-cover case-player"><video controls playsinline loading="lazy" preload="none" poster="../../media/charisma-field.webp" aria-label="Coverage passes in a field demonstration">
+      <figure class="case-cover case-player" id="lead-media"><video controls playsinline loading="lazy" preload="none" poster="../../media/charisma-field.webp" aria-label="Coverage passes in a field demonstration">
       <source src="../../media/charisma-field.mp4" type="video/mp4">
-      
+
       <a href="../../media/charisma-field.mp4">Open Coverage passes in a field demonstration</a>
     </video><figcaption><strong>Coverage passes in a field demonstration</strong><p>A planned sweep is shown alongside the robot crossing the same public square. This short edit shows selected passes at 3× playback speed.</p>
     <p class="media-credit">Pantelis Manouselis / Saxion SMART, in collaboration with Gasunie. Edited from the publicly released field demonstration.</p></figcaption></figure>
@@ -59,20 +59,31 @@
     <article class="case-story">
       <section id="overview"><h2 data-reveal>Overview</h2><p>A quadruped inspection robot needs to cover an area systematically while respecting exclusion zones. It also needs to recognise roads and sidewalks from cameras mounted at viewpoints that differ from the imagery used to train general-purpose models.</p></section>
       <section id="contribution"><h2 data-reveal>My role</h2><p>I worked on the navigation and perception stack for Spot, building on earlier team and open-source work. My work took the coverage workflow from simulation to indoor and outdoor robot tests.</p></section>
-      
+
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Coverage and sampling</h3><p>I connected KML inspection boundaries and exclusion zones to coverage planning and Nav2. I built behaviour-tree logic to coordinate route execution, gas sampling, and logging, and exercised those branches with simulated inputs in Gazebo.</p><h3>Five-camera segmentation</h3><p>I adapted semantic segmentation to the five viewpoints on Spot using 100 annotated frames. This helped me diagnose where a model trained on general road imagery missed sidewalks and road boundaries in the robot’s view.</p>
+    <h3>Coverage and sampling</h3><p>I connected KML inspection boundaries and exclusion zones to coverage planning and Nav2. I built behaviour-tree logic to coordinate route execution, gas sampling, and logging, and exercised those branches with simulated inputs in Gazebo.</p><p><a class="text-link" href="#media-coverage-pretest">Spot coverage pre-test at Gasunie</a></p><h3>Five-camera segmentation</h3><p>I adapted semantic segmentation to the five viewpoints on Spot using 100 annotated frames. This helped me diagnose where a model trained on general road imagery missed sidewalks and road boundaries in the robot’s view.</p><h3>Adding perception to the costmap</h3><p>I connected the semantic masks and aligned depth to a Nav2 obstacle layer. I checked the resulting layer in RViz with Spot’s camera feeds.</p><p><a class="text-link" href="#media-semantic-costmap">From sidewalk segmentation to the Nav2 costmap</a></p>
     <ul class="tools-list" aria-label="Tools and methods"><li>ROS 2</li><li>Nav2</li><li>Gazebo</li><li>Semantic segmentation</li><li>Boston Dynamics Spot</li></ul>
   </section>
       <section id="evidence"><h2 data-reveal>Evidence</h2><p>I tested navigation in Gazebo and took part in physical robot tests with the team. The linked coverage and segmentation write-ups describe what was demonstrated.</p>
+        <p><a class="text-link" href="#lead-media">Watch the lead video</a></p>
         <ul class="case-sources"><li><a href="https://www.linkedin.com/posts/manouselis_robotics-ros2-nav2-activity-7499094239637602304-GjzA">My coverage-planning write-up</a></li><li><a href="https://www.linkedin.com/posts/smart-research-group_robotics-computervision-ai-activity-7426584937564307456-1lZj">SMART’s report on the five-camera segmentation work</a></li><li><a href="https://www.saxion.nl/onderzoek/projecten/t/tff-charisma">Saxion’s CHARISMA project overview</a></li></ul>
       </section>
       <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><video controls playsinline loading="lazy" preload="none" poster="../../media/charisma-segmentation.webp" aria-label="Adapted sidewalk mask from Spot’s camera">
       <source src="../../media/charisma-segmentation.mp4" type="video/mp4">
-      
+
       <a href="../../media/charisma-segmentation.mp4">Open Adapted sidewalk mask from Spot’s camera</a>
     </video><figcaption><strong>Adapted sidewalk mask from Spot’s camera</strong><p>Magenta highlights sidewalk pixels in the adapted model output. The excerpt shows the adapted result from a low camera viewpoint.</p>
-    <p class="media-credit">Pantelis Manouselis / Saxion SMART. Cropped to the adapted result from the corresponding published scene.</p></figcaption></figure><figure class="gallery-item"><div class="published-media" data-published-media>
+    <p class="media-credit">Pantelis Manouselis / Saxion SMART. Cropped to the adapted result from the corresponding published scene.</p></figcaption></figure><figure class="gallery-item" id="media-semantic-costmap"><video controls playsinline loading="lazy" preload="none" poster="../../media/charisma-costmap.webp" aria-label="From sidewalk segmentation to the Nav2 costmap">
+      <source src="../../media/charisma-costmap.mp4" type="video/mp4">
+
+      <a href="../../media/charisma-costmap.mp4">Open From sidewalk segmentation to the Nav2 costmap</a>
+    </video><figcaption><strong>From sidewalk segmentation to the Nav2 costmap</strong><p>RViz shows the camera view and the segmentation mask on the left. The coloured boundary on the right shows the inflated obstacle layer generated from the perception output.</p>
+    <p class="media-credit">Pantelis Manouselis / Saxion SMART.</p></figcaption></figure><figure class="gallery-item" id="media-coverage-pretest"><video controls playsinline loading="lazy" preload="none" poster="../../media/charisma-gasunie-pretest.webp" aria-label="Spot coverage pre-test at Gasunie">
+      <source src="../../media/charisma-gasunie-pretest.mp4" type="video/mp4">
+
+      <a href="../../media/charisma-gasunie-pretest.mp4">Open Spot coverage pre-test at Gasunie</a>
+    </video><figcaption><strong>Spot coverage pre-test at Gasunie</strong><p>Spot moves past a fixture during the outdoor trial. The team took over for safety before the full route was complete.</p>
+    <p class="media-credit">Pantelis Manouselis / Saxion SMART and the Gasunie test team.</p></figcaption></figure><figure class="gallery-item"><div class="published-media" data-published-media>
       <a class="text-link" href="https://www.linkedin.com/posts/smart-research-group_robotics-computervision-ai-activity-7426584937564307456-1lZj">View on LinkedIn</a>
       <button type="button" class="published-play" hidden data-embed="https://www.linkedin.com/embed/feed/update/urn:li:activity:7426584937564307456" data-title="Segmentation across the robot’s cameras">Load LinkedIn video</button>
     </div><figcaption><strong>Segmentation across the robot’s cameras</strong><p>The group’s published example shows how labelling and fine-tuning changed visible road and sidewalk predictions.</p>
@@ -84,6 +95,6 @@
     <a class="text-link" rel="next" href="../../work/beethoven-chip/">Next project · Beethoven CHIP</a>
   </nav>
 </main>
-  
+
 </body>
 </html>

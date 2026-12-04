@@ -6,8 +6,8 @@
   <title>Beethoven CHIP | Pantelis Manouselis</title>
   <meta name="description" content="On Aletta, a Unitree G1, I aligned robot state and RGB-D data and built a local interface for visual questions and scene descriptions.">
   <meta name="theme-color" content="#f6f7f4">
-  
-  
+
+
   <meta property="og:type" content="article">
   <meta property="og:title" content="Beethoven CHIP | Pantelis Manouselis">
   <meta property="og:description" content="On Aletta, a Unitree G1, I aligned robot state and RGB-D data and built a local interface for visual questions and scene descriptions.">
@@ -42,31 +42,37 @@
         <p class="meta">Saxion · Unitree G1</p>
         <h1>Beethoven CHIP</h1>
         <p class="case-subtitle">On-device perception for a humanoid robot</p>
-        
+        <a class="text-link case-gallery-link" href="#gallery">See project media</a>
       </div>
-      <figure class="case-cover case-player" id="gallery"><div class="published-media" data-published-media>
-      <a class="text-link" href="https://www.linkedin.com/posts/bonestroo_last-week-smart-mechatronics-and-robotics-activity-7482373418169016320-ngco">View on LinkedIn</a>
-      <button type="button" class="published-play" hidden data-embed="https://www.linkedin.com/embed/feed/update/urn:li:activity:7482373418169016320" data-title="Aletta in a public team demonstration">Load LinkedIn video</button>
-    </div><figcaption><strong>Aletta in a public team demonstration</strong><p>Saxion SMART and Xsens demonstrate motion-capture teleoperation on the humanoid platform. This team recording shows the hardware in use.</p>
-    <p class="media-credit">Wilco Bonestroo / Saxion SMART and Xsens.</p></figcaption></figure>
+      <figure class="case-cover case-player" id="media-encoder-check"><video controls playsinline loading="lazy" preload="none" poster="../../media/aletta-encoder-rviz.webp" aria-label="Comparing Aletta’s arm motion with RViz">
+      <source src="../../media/aletta-encoder-rviz.mp4" type="video/mp4">
+
+      <a href="../../media/aletta-encoder-rviz.mp4">Open Comparing Aletta’s arm motion with RViz</a>
+    </video><figcaption><strong>Comparing Aletta’s arm motion with RViz</strong><p>I used a synchronized recording to compare the physical arm motion with the joint transforms reconstructed from encoder feedback. The comparison was qualitative.</p>
+    <p class="media-credit">Pantelis Manouselis / Saxion SMART.</p></figcaption></figure>
     </div>
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a><a href="#gallery">Gallery</a></nav>
     </aside>
     <article class="case-story">
       <section id="overview"><h2 data-reveal>Overview</h2><p>A humanoid perception prototype needs to combine what its camera sees with information about the robot’s own state. The prototype also needs a way to inspect and reproduce its outputs.</p></section>
       <section id="contribution"><h2 data-reveal>My role</h2><p>I worked on camera integration, robot-state feedback, and perception on Aletta. I also built and tested a prototype interface for visual question answering and voice interaction.</p></section>
-      
+
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>From encoders to the camera view</h3><p>I combined encoder feedback, robot kinematics, and RealSense RGB-D data through ROS 2. I compared the physical robot with its RViz representation during transform checks and investigated intermittent depth artefacts.</p><h3>An interface for visual questions</h3><p>I integrated the Jetson Thor on the G1 EDU and built a local browser application that returned structured scene descriptions and logged its outputs. I prototyped speech and hands-free interaction on top of that workflow.</p>
+    <h3>From encoders to the camera view</h3><p>I combined encoder feedback, robot kinematics, and RealSense RGB-D data through ROS 2. I compared the physical robot with its RViz representation during transform checks and investigated intermittent depth artefacts.</p><p><a class="text-link" href="#media-encoder-check">Comparing Aletta’s arm motion with RViz</a></p><h3>An interface for visual questions</h3><p>I integrated the Jetson Thor on the G1 EDU and built a local browser application that returned structured scene descriptions and logged its outputs. I prototyped speech and hands-free interaction on top of that workflow.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>ROS 2</li><li>Unitree G1</li><li>RealSense RGB-D</li><li>Jetson Thor</li><li>Vision-language models</li></ul>
   </section>
       <section id="evidence"><h2 data-reveal>Evidence</h2><p>The result was an on-robot perception prototype and a local user interface. The motion-policy evaluation was a separate simulation study.</p>
+        <p><a class="text-link" href="#media-encoder-check">Watch the lead video</a></p>
         <ul class="case-sources"><li><a href="https://www.saxion.edu/news/2026/september/opening-saxion-academic-year-2026-2027-into-the-future-with-erasmus-and-robot-aletta">Saxion’s introduction to Aletta</a></li></ul>
       </section>
-      
+      <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><div class="published-media" data-published-media>
+      <a class="text-link" href="https://www.linkedin.com/posts/bonestroo_last-week-smart-mechatronics-and-robotics-activity-7482373418169016320-ngco">View on LinkedIn</a>
+      <button type="button" class="published-play" hidden data-embed="https://www.linkedin.com/embed/feed/update/urn:li:activity:7482373418169016320" data-title="Aletta in a public team demonstration">Load LinkedIn video</button>
+    </div><figcaption><strong>Aletta in a public team demonstration</strong><p>Saxion SMART and Xsens demonstrate motion-capture teleoperation on the humanoid platform. This team recording shows the hardware in use.</p>
+    <p class="media-credit">Wilco Bonestroo / Saxion SMART and Xsens.</p></figcaption></figure></div></section>
     </article>
   </div>
   <nav class="shell case-navigation" aria-label="More projects">
@@ -74,6 +80,6 @@
     <a class="text-link" rel="next" href="../../work/talos-mooring-scout/">Next project · TALOS / Mooring Scout</a>
   </nav>
 </main>
-  
+
 </body>
 </html>

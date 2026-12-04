@@ -6,8 +6,8 @@
   <title>EASE Sediment Volume Explorer | Pantelis Manouselis</title>
   <meta name="description" content="Explore the surveyed bed of a Dutch canal, compare it with a reference surface, and inspect the calculated volume and coverage.">
   <meta name="theme-color" content="#f6f7f4">
-  
-  
+
+
   <meta property="og:type" content="article">
   <meta property="og:title" content="EASE Sediment Volume Explorer | Pantelis Manouselis">
   <meta property="og:description" content="Explore the surveyed bed of a Dutch canal, compare it with a reference surface, and inspect the calculated volume and coverage.">
@@ -44,7 +44,8 @@
         <p class="case-subtitle">A browser tool for comparing surveyed bed elevations with a reference</p>
         <a class="text-link case-gallery-link" href="#gallery">See project media</a>
       </div>
-      <figure class="case-cover"><div><img src="../../media/ease-canal.webp" alt="Three-dimensional canal-bed surface compared with a flat design reference." fetchpriority="high"></div><figcaption>Amsterdam–Rhine Canal demo</figcaption></figure>
+      <figure class="case-cover" id="lead-media"><div><img src="../../media/ease-canal.webp" alt="Three-dimensional canal-bed surface compared with a flat design reference." fetchpriority="high"></div><figcaption><strong>Amsterdam–Rhine Canal demo</strong><p>The surveyed bed and an assumed reference surface. Demo bathymetry from Rijkswaterstaat, CC0.</p>
+    </figcaption></figure>
     </div>
   </section>
   <div class="shell case-layout">
@@ -54,21 +55,27 @@
     <article class="case-story">
       <section id="overview"><h2 data-reveal>Overview</h2><p>A useful volume estimate needs to show which surface was measured, what it was compared against, and where the data supports the comparison.</p></section>
       <section id="contribution"><h2 data-reveal>What the project does</h2><p>The project combines survey input, surface generation, comparison, and results inspection in one browser workflow.</p><p>The public example makes its source data, reference elevation, calculation grid, and supported coverage visible alongside the output.</p></section>
-      
+
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    
+    <h3>Checking the available coverage</h3><p>I reviewed a field survey separately from the public example. I excluded soundings that lacked height corrections and used the remaining points for a provisional comparison within the sampled corridor.</p><p><a class="text-link" href="#media-survey-corridor">Soundings concentrated along the survey corridor</a></p>
     <ul class="tools-list" aria-label="Tools and methods"><li>Bathymetry</li><li>Linear TIN</li><li>Geospatial visualisation</li><li>Browser analysis</li></ul>
   </section>
       <section id="evidence"><h2 data-reveal>Evidence</h2><p>The public example reports 2,616.7 m³ above and 829.9 m³ below an assumed flat −6.50 m NAP reference. The example uses Rijkswaterstaat bathymetry, linear TIN interpolation, a 1 m calculation grid, and 97.8% accepted coverage. These are comparison volumes for the demo’s selected area and reference.</p>
+        <p><a class="text-link" href="#gallery">See project media</a></p>
         <ul class="case-sources"><li><a href="https://manouselis.github.io/ease-sediment-volume-explorer/explore/?demo=1">Run the public example</a></li><li><a href="https://github.com/Manouselis/ease-sediment-volume-explorer">View the source code</a></li><li><a href="https://maps.rijkswaterstaat.nl/dataregister-publicatie/srv/api/records/1d23ce9d-a11a-4e56-9538-c6f4c8a0fb77">Rijkswaterstaat bathymetry data</a></li></ul>
       </section>
-      <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><img src="../../media/ease-canal.webp" alt="Three-dimensional canal-bed surface compared with a flat design reference." loading="lazy" decoding="async"><figcaption><strong>Amsterdam–Rhine Canal demo</strong><p>The surveyed bed and an assumed reference surface. Demo bathymetry from Rijkswaterstaat, CC0.</p>
-    </figcaption></figure><figure class="gallery-item"><video controls playsinline loading="lazy" preload="none" poster="../../media/ease-triangulation.webp" aria-label="How mesh edges affect triangle shape">
+      <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><video controls playsinline loading="lazy" preload="none" poster="../../media/ease-triangulation.webp" aria-label="How mesh edges affect triangle shape">
       <source src="../../media/ease-triangulation.mp4" type="video/mp4">
-      
+
       <a href="../../media/ease-triangulation.mp4">Open How mesh edges affect triangle shape</a>
     </video><figcaption><strong>How mesh edges affect triangle shape</strong><p>A synthetic example of triangulation. As the mesh edges change, the angle in the corner tracks the narrowest triangle in the example.</p>
-    <p class="media-credit">EASE project method illustration.</p></figcaption></figure></div></section>
+    <p class="media-credit">EASE project method illustration.</p></figcaption></figure><figure class="gallery-item" id="media-survey-boat"><video controls playsinline loading="lazy" preload="none" poster="../../media/ease-survey-boat.webp" aria-label="The EASE survey boat in the field">
+      <source src="../../media/ease-survey-boat.mp4" type="video/mp4">
+
+      <a href="../../media/ease-survey-boat.mp4">Open The EASE survey boat in the field</a>
+    </video><figcaption><strong>The EASE survey boat in the field</strong><p>The team’s survey boat on the water during a sensor data collection outing. This field recording shows a separate survey from the tool’s public canal example.</p>
+    <p class="media-credit">Panagiotis Karfakis / EASE team.</p></figcaption></figure><figure class="gallery-item" id="media-survey-corridor"><img src="../../media/ease-survey-corridor.webp" srcset="../../media/ease-survey-corridor-480.webp 480w, ../../media/ease-survey-corridor.webp 960w" sizes="(max-width: 46rem) 94vw, 42vw" alt="A 3D plot showing soundings clustered in a narrow strip along the survey route." loading="lazy" decoding="async"><figcaption><strong>Soundings concentrated along the survey corridor</strong><p>In a separate field dataset, most observations followed the boat’s route. That left too little cross-canal coverage for a canal-wide estimate. Coordinates and elevation labels were removed from this view.</p>
+    <p class="media-credit">Survey analysis by Pantelis Manouselis.</p></figcaption></figure></div></section>
     </article>
   </div>
   <nav class="shell case-navigation" aria-label="More projects">
@@ -76,6 +83,6 @@
     <a class="text-link" rel="next" href="../../work/codex-auto-resume/">Next project · Codex Auto-Resume</a>
   </nav>
 </main>
-  
+
 </body>
 </html>
