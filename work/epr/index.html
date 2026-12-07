@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EPR | Pantelis Manouselis</title>
-  <meta name="description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for indoor and outdoor inspection trials.">
+  <meta name="description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for a drone that surveys trees for oak processionary caterpillar nests.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="EPR | Pantelis Manouselis">
-  <meta property="og:description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for indoor and outdoor inspection trials.">
+  <meta property="og:description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for a drone that surveys trees for oak processionary caterpillar nests.">
   <link rel="canonical" href="https://manouselis.github.io/work/epr/">
   <meta property="og:url" content="https://manouselis.github.io/work/epr/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -41,7 +41,7 @@
         <a class="back-link" href="../../#work">Back to professional work</a>
         <p class="meta">Saxion · Aerial robotics</p>
         <h1>EPR</h1>
-        <p class="case-subtitle">Aerial navigation and localization for tree inspection</p>
+        <p class="case-subtitle">Drone navigation for finding oak processionary caterpillar nests</p>
 
       </div>
       <figure class="case-cover case-player" id="gallery"><video controls playsinline loading="lazy" preload="none" poster="../../media/epr-tree-scan.webp" aria-label="Tree scan in the drone dome">
@@ -57,8 +57,8 @@
       <nav aria-label="On this page" data-section-nav><a href="#gallery">Lead video</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>An inspection aircraft needs a stable position estimate as it moves around a tree. The team used motion capture in the drone dome and needed a different localization setup outdoors.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I implemented waypoint generation and following with the PX4 ROS 2 Interface Library. I tested bounded motion in simulation and simplified an early run on hardware to a straight-line path in the dome.</p><p>I also worked on the coordinate frames and the indoor and outdoor localization configurations. I contributed to field follow-up with the team.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>The EPR project explored using a drone camera to find oak processionary caterpillar nests on trees. To get close-up views of the trunk, the aircraft needed to follow repeatable paths and maintain a usable position estimate. We used motion capture in the drone dome and combined onboard vision with GNSS for outdoor trials.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I implemented waypoint generation and following with the PX4 ROS 2 Interface Library. I tested bounded motion in simulation and simplified an early run on hardware to a straight-line path in the dome.</p><p>I worked on coordinate frames for the aircraft and gimbal, configured the indoor and outdoor localization setups, and contributed to field tests with the team.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
     <h3>Waypoints and bounded motion</h3><p>I used the PX4 ROS 2 interface to generate and follow inspection waypoints. For an early hardware check, I limited the test to straight-line motion in the dome.</p><h3>Indoor and outdoor localization</h3><p>I worked on the transform tree and estimator setup for indoor motion capture and outdoor GNSS and visual-inertial odometry. I used the GNSS covariance to guard against low-confidence measurements resetting the visual position estimate.</p>

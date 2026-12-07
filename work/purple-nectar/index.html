@@ -41,7 +41,7 @@
         <a class="back-link" href="../../#work">Back to professional work</a>
         <p class="meta">Saxion · Applied research</p>
         <h1>Purple NECtar · CHASER</h1>
-        <p class="case-subtitle">Vision and sensor fusion for anomaly detection</p>
+        <p class="case-subtitle">Vision and sensor fusion for vehicle inspections at border checks</p>
         <a class="text-link case-gallery-link" href="#gallery">See project media</a>
       </div>
       <figure class="case-cover case-player" id="media-erf-exhibit"><video controls playsinline loading="lazy" preload="none" poster="../../media/chaser-erf-exhibit.webp" aria-label="The CHASER exhibit at the European Robotics Forum">
@@ -57,11 +57,11 @@
       <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a><a href="#gallery">Gallery</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>A single camera detection provides limited context. Combining visual detections with other measurements can help distinguish observations worth inspecting.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I built and integrated vehicle and person tracking, optical character recognition, and visual anomaly detection. The wider inspection platform and its other sensors were team work.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>Saxion and the Royal Netherlands Marechaussee developed CHASER to help officers spot signs of human smuggling and decide which vehicles warrant closer inspection at border checks. The research prototype puts camera observations and weight measurements together so operators can review multiple signals about the same vehicle.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I built the vision stack for vehicle and pedestrian detection and tracking, licence plate recognition, and damaged-truck anomaly detection. I collected and annotated examples for the anomaly detector and added threaded lookups to the Dutch vehicle registry.</p><p>I worked on combining signals from the vision stack with weight measurements in the team’s inspection prototype.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Processing a live camera stream</h3><p>I moved registry lookups off the video path and separated slower inference from camera capture so the bench preview could keep using the latest frame.</p><p><a class="text-link" href="#media-erf-exhibit">The CHASER exhibit at the European Robotics Forum</a></p><h3>Combining observations</h3><p>I worked on bringing the vision outputs together with weight measurements and used recorded examples to investigate how the system handled different vehicle geometries.</p>
+    <h3>Processing a live camera stream</h3><p>I moved registry lookups off the video path and separated slower inference from camera capture so the bench preview could keep using the latest frame.</p><p><a class="text-link" href="#media-erf-exhibit">The CHASER exhibit at the European Robotics Forum</a></p><h3>Checking the overhead view</h3><p>I used recorded footage and debug overlays to examine gaps in the overhead view and check how the system distinguished the truck cab from the trailer.</p><h3>Combining observations</h3><p>I used Bayesian fusion to combine weight changes, visual anomaly detections and person detections. During integration I used recorded runs to inspect which signals contributed to the output.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>Python</li><li>Computer vision</li><li>Object tracking</li><li>OCR</li><li>Information fusion</li></ul>
   </section>
       <section id="evidence"><h2 data-reveal>Evidence</h2><p>The public team demonstration and Saxion reporting establish the wider CHASER context. My contribution was the vision stack and its integration with the other observations.</p>
