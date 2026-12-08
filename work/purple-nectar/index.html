@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Purple NECtar · CHASER | Pantelis Manouselis</title>
-  <meta name="description" content="I developed the vision stack and worked on combining camera detections with other measurements in the team’s vehicle-inspection prototype.">
+  <meta name="description" content="I built CHASER’s live vision stack and combined visual observations with weight measurements for a vehicle-inspection prototype.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Purple NECtar · CHASER | Pantelis Manouselis">
-  <meta property="og:description" content="I developed the vision stack and worked on combining camera detections with other measurements in the team’s vehicle-inspection prototype.">
+  <meta property="og:description" content="I built CHASER’s live vision stack and combined visual observations with weight measurements for a vehicle-inspection prototype.">
   <link rel="canonical" href="https://manouselis.github.io/work/purple-nectar/">
   <meta property="og:url" content="https://manouselis.github.io/work/purple-nectar/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -54,30 +54,30 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a><a href="#gallery">Gallery</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a><a href="#gallery">Gallery</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>Saxion and the Royal Netherlands Marechaussee developed CHASER to help officers spot signs of human smuggling and decide which vehicles warrant closer inspection at border checks. The research prototype puts camera observations and weight measurements together so operators can review multiple signals about the same vehicle.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I built the vision stack for vehicle and pedestrian detection and tracking, licence plate recognition, and damaged-truck anomaly detection. I collected and annotated examples for the anomaly detector and added threaded lookups to the Dutch vehicle registry.</p><p>I worked on combining signals from the vision stack with weight measurements in the team’s inspection prototype.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>Saxion and the Royal Netherlands Marechaussee developed CHASER to help officers decide which vehicles warrant closer inspection. The research prototype puts camera observations and weight changes together so an operator can assess several signals from a vehicle pass.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I built the camera pipeline for people and vehicle tracking, visual anomaly detection, overhead truck inspection and automatic number plate recognition. I also integrated asynchronous lookup in the Dutch vehicle registry.</p><p>I developed the vision side of the team demonstrator and worked on Bayesian fusion to bring the camera outputs together with weight measurements.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Processing a live camera stream</h3><p>I moved registry lookups off the video path and separated slower inference from camera capture so the bench preview could keep using the latest frame.</p><p><a class="text-link" href="#media-erf-exhibit">The CHASER exhibit at the European Robotics Forum</a></p><h3>Checking the overhead view</h3><p>I used recorded footage and debug overlays to examine gaps in the overhead view and check how the system distinguished the truck cab from the trailer.</p><h3>Combining observations</h3><p>I used Bayesian fusion to combine weight changes, visual anomaly detections and person detections. During integration I used recorded runs to inspect which signals contributed to the output.</p>
-    <ul class="tools-list" aria-label="Tools and methods"><li>Python</li><li>Computer vision</li><li>Object tracking</li><li>OCR</li><li>Information fusion</li></ul>
+    <h3>Person, vehicle and anomaly detection</h3><p>I configured YOLO detection and tracking for people, trucks and other vehicles. I collected and manually annotated damaged-truck examples, integrated the anomaly detector with the tracking stack, and put the vision tasks in one configurable application. I implemented overhead-view processing to distinguish the truck cab from the trailer and checked the inspection regions in recorded RGB and depth views.</p><p><a class="text-link" href="#media-public-chaser-demo">CHASER tabletop demonstrator</a></p><h3>Licence plate OCR and asynchronous RDW lookup</h3><p>I built the plate-recognition pipeline and normalized its OCR output before querying RDW, the Dutch vehicle registry. I moved the network requests to background workers so live capture and inference could continue while a lookup was pending. Capture retained the newest frame and costlier anomaly inference ran separately, keeping slower work from building a backlog in the preview.</p><p><a class="text-link" href="#media-public-chaser-demo">CHASER tabletop demonstrator</a></p><h3>Bayesian fusion of weight and visual observations</h3><p>I combined weight changes, visual anomaly detections and person detections in a Bayesian fusion stage. This let the prototype combine observations from different sensors as they became available. I used recorded runs to inspect which signals contributed to the combined output during integration.</p><h3>Camera integration on the tabletop demonstrator</h3><p>I brought up the Raspberry Pi for the miniature setup and integrated its camera software to exercise the combined stack with the team. The tabletop setup gave us a way to show how the components fit together and demonstrate the inspection workflow.</p><p><a class="text-link" href="#media-erf-exhibit">The CHASER exhibit at the European Robotics Forum</a></p>
+    <ul class="tools-list" aria-label="Tools and methods"><li>Python</li><li>OpenCV</li><li>YOLO</li><li>Object tracking</li><li>Optical character recognition</li><li>Asynchronous RDW lookup</li><li>Bayesian fusion</li><li>Raspberry Pi</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The public team demonstration and Saxion reporting establish the wider CHASER context. My contribution was the vision stack and its integration with the other observations.</p>
-        <p><a class="text-link" href="#media-erf-exhibit">Watch the lead video</a></p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>I exercised the combined vision stack in recorded bench and vehicle trials, including checks of person and vehicle tracks, visual test targets and the overhead view. In a webcam test the latest-frame capture and separate inference worker eliminated the accumulating preview delay seen with the earlier synchronous path. The tabletop demonstrator integrated camera and sensor readouts, and the European Robotics Forum exhibit shows that team setup.</p>
+        <ul class="case-sources"><li><a class="text-link" href="#media-erf-exhibit">The CHASER exhibit at the European Robotics Forum</a></li><li><a class="text-link" href="#media-public-chaser-demo">CHASER tabletop demonstrator</a></li></ul>
         <ul class="case-sources"><li><a href="https://www.saxion.nl/nieuws/2026/november/bijpraten-met-deltapremie-winnaar-abeje-onze-waarden-goede-robots">Saxion’s reporting on CHASER</a></li><li><a href="https://www.linkedin.com/posts/abejeymersha_chaser-innovation-appliedresearch-activity-7408785789859373057-dS4F">Public team demo, video by Jason Buitenhuis</a></li></ul>
       </section>
-      <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><div class="published-media" data-published-media>
+      <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item" id="media-public-chaser-demo"><div class="published-media" data-published-media>
       <a class="text-link" href="https://www.linkedin.com/posts/abejeymersha_chaser-innovation-appliedresearch-activity-7408785789859373057-dS4F">View on LinkedIn</a>
       <button type="button" class="published-play" hidden data-embed="https://www.linkedin.com/embed/feed/update/urn:li:activity:7408785789859373057" data-title="CHASER tabletop demonstrator">Load LinkedIn video</button>
-    </div><figcaption><strong>CHASER tabletop demonstrator</strong><p>The public team recording shows the tabletop demonstrator and explains the wider project. It provides context for the vision integration described here.</p>
+    </div><figcaption><strong>CHASER tabletop demonstrator</strong><p>The public team recording shows the tabletop workflow and sensor readouts alongside the miniature truck. It illustrates the system the vision and registry components served.</p>
     <p class="media-credit">Video by Jason Buitenhuis, published by Abeje Y. Mersha / Saxion SMART. Presented by Koen Freriks.</p></figcaption></figure></div></section>
     </article>
   </div>
   <nav class="shell case-navigation" aria-label="More projects">
-    <a class="text-link" rel="prev" href="../../work/talos-mooring-scout/">Previous project · TALOS / Mooring Scout</a>
-    <a class="text-link" rel="next" href="../../work/agribrain/">Next project · AgriBrain</a>
+    <a class="text-link" rel="prev" href="../../work/riwo-navigation/">Previous project · Agricultural AGV navigation</a>
+    <a class="text-link" rel="next" href="../../work/talos-mooring-scout/">Next project · TALOS / Mooring Scout</a>
   </nav>
 </main>
 

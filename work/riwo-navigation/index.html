@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agricultural AGV navigation | Pantelis Manouselis</title>
-  <meta name="description" content="At RIWO Engineering, I developed navigation software for a Trioliet automated guided vehicle travelling to cattle-feeding stations.">
+  <meta name="description" content="I developed the ROS 2 and Nav2 navigation stack that lets a Trioliet cattle-feeding vehicle travel to feeding stations.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Agricultural AGV navigation | Pantelis Manouselis">
-  <meta property="og:description" content="At RIWO Engineering, I developed navigation software for a Trioliet automated guided vehicle travelling to cattle-feeding stations.">
+  <meta property="og:description" content="I developed the ROS 2 and Nav2 navigation stack that lets a Trioliet cattle-feeding vehicle travel to feeding stations.">
   <link rel="canonical" href="https://manouselis.github.io/work/riwo-navigation/">
   <meta property="og:url" content="https://manouselis.github.io/work/riwo-navigation/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -49,17 +49,17 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>The Trioliet automated guided vehicle was designed to travel to cattle-feeding stations along planned routes. It needed to generate waypoints for each trip and use LiDAR to monitor for obstacles as it moved.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I developed components of the ROS 2 and Nav2 navigation stack for the Trioliet platform.</p><p>I integrated 2D LiDAR and configured path planning, collision monitoring and dynamic waypoint generation for trips to feeding stations.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>A Trioliet cattle-feeding vehicle needs to travel between feeding stations and respond if its path is obstructed. The navigation work at RIWO connected route generation, vehicle movement and obstacle monitoring so the vehicle could make those trips autonomously.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I developed the navigation components in ROS 2 and Nav2. I integrated the 2D LiDAR and configured dynamic waypoint generation, path planning and collision monitoring for trips to feeding stations.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Sensors and waypoints</h3><p>The navigation software combined LiDAR input with ROS 2 and Nav2 components for waypoint generation and collision monitoring on an agricultural guided vehicle.</p>
+    <h3>Autonomous routing to feeding stations</h3><p>I worked on the waypoint generation that supplies Nav2 with the goals for a trip. By joining those goals with path planning and route execution, I built a navigation workflow specific to the feeding task.</p><h3>LiDAR integration and collision monitoring</h3><p>I integrated the 2D LiDAR into the navigation stack and configured collision monitoring so the vehicle could respond to obstacles while moving along the planned route.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>ROS 2</li><li>Nav2</li><li>LiDAR</li><li>Waypoint generation</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>I contributed to the navigation software during my RIWO internship.</p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The navigation stack brought waypoint generation, path planning, LiDAR and collision monitoring together on the agricultural AGV. Its purpose was to take the vehicle autonomously to feeding stations during the feeding workflow.</p>
 
 
       </section>
@@ -67,8 +67,8 @@
     </article>
   </div>
   <nav class="shell case-navigation" aria-label="More projects">
-    <a class="text-link" rel="prev" href="../../work/agribrain/">Previous project · AgriBrain</a>
-    <a class="text-link" rel="next" href="../../work/buscan/">Next project · BUSCAN</a>
+    <a class="text-link" rel="prev" href="../../work/charisma/">Previous project · CHARISMA</a>
+    <a class="text-link" rel="next" href="../../work/purple-nectar/">Next project · Purple NECtar · CHASER</a>
   </nav>
 </main>
 

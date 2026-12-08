@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EPR | Pantelis Manouselis</title>
-  <meta name="description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for a drone that surveys trees for oak processionary caterpillar nests.">
+  <meta name="description" content="I developed PX4 and ROS 2 flight software for tree inspection, with separate localization setups for the dome and outdoors.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="EPR | Pantelis Manouselis">
-  <meta property="og:description" content="I developed PX4 and ROS 2 waypoint software and worked on localization for a drone that surveys trees for oak processionary caterpillar nests.">
+  <meta property="og:description" content="I developed PX4 and ROS 2 flight software for tree inspection, with separate localization setups for the dome and outdoors.">
   <link rel="canonical" href="https://manouselis.github.io/work/epr/">
   <meta property="og:url" content="https://manouselis.github.io/work/epr/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -54,18 +54,18 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#gallery">Lead video</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#gallery">Lead video</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>The EPR project explored using a drone camera to find oak processionary caterpillar nests on trees. To get close-up views of the trunk, the aircraft needed to follow repeatable paths and maintain a usable position estimate. We used motion capture in the drone dome and combined onboard vision with GNSS for outdoor trials.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I implemented waypoint generation and following with the PX4 ROS 2 Interface Library. I tested bounded motion in simulation and simplified an early run on hardware to a straight-line path in the dome.</p><p>I worked on coordinate frames for the aircraft and gimbal, configured the indoor and outdoor localization setups, and contributed to field tests with the team.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>The EPR team explored using drones to find oak processionary caterpillar nests on trees. The inspection camera needed repeatable viewpoints to scan the trunk. My scope was the waypoint and localization software needed to move the aircraft between those viewpoints.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I used the PX4 ROS 2 Interface Library to implement waypoint generation and following. I worked on the transforms between the aircraft and gimbal and on the indoor and outdoor position estimates used to follow those routes.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Waypoints and bounded motion</h3><p>I used the PX4 ROS 2 interface to generate and follow inspection waypoints. For an early hardware check, I limited the test to straight-line motion in the dome.</p><h3>Indoor and outdoor localization</h3><p>I worked on the transform tree and estimator setup for indoor motion capture and outdoor GNSS and visual-inertial odometry. I used the GNSS covariance to guard against low-confidence measurements resetting the visual position estimate.</p>
+    <h3>PX4 waypoint generation and flight execution</h3><p>I built the ROS 2 waypoint workflow for sending inspection paths to PX4. I exercised bounded trajectories in simulation and used a straight-line run for the initial physical test in the drone dome.</p><h3>Localization with motion capture, GNSS and visual odometry</h3><p>I configured transforms and estimator inputs for motion capture indoors and GNSS with visual-inertial odometry outdoors. I used GNSS covariance to keep low-confidence position updates from resetting the visual position estimate.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>PX4</li><li>ROS 2</li><li>Motion capture</li><li>GNSS</li><li>Visual-inertial odometry</li><li>TF</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The team recording shows the gimbal plan alongside the inspection and detection views during a tree-scan test. The team reported false positives in this run. The clip gives context for the navigation work and does not measure waypoint or localization accuracy.</p>
-        <p><a class="text-link" href="#gallery">Watch the lead video</a></p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The work produced a waypoint interface and two localization configurations for the research aircraft. The team’s dome recording shows how the gimbal plan, wider camera view and close inspection feed fit together during a scan. The detection results in that recording include false positives.</p>
+        <ul class="case-sources"><li><a class="text-link" href="#gallery">Tree scan in the drone dome</a></li></ul>
 
       </section>
 

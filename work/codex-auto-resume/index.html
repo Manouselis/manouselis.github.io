@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Codex Auto-Resume | Pantelis Manouselis</title>
-  <meta name="description" content="Queue selected Codex conversations for continuation after included usage resets, with recovery status and a timeline for each chat.">
+  <meta name="description" content="I built a desktop app that resumes selected Codex chats after included usage resets and shows the state of each recovery.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Codex Auto-Resume | Pantelis Manouselis">
-  <meta property="og:description" content="Queue selected Codex conversations for continuation after included usage resets, with recovery status and a timeline for each chat.">
+  <meta property="og:description" content="I built a desktop app that resumes selected Codex chats after included usage resets and shows the state of each recovery.">
   <link rel="canonical" href="https://manouselis.github.io/work/codex-auto-resume/">
   <meta property="og:url" content="https://manouselis.github.io/work/codex-auto-resume/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -50,17 +50,17 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#gallery">Project media</a><a href="#overview">Overview</a><a href="#contribution">What the project does</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#gallery">Project media</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>A usage interruption can leave a long-running task waiting. Resuming safely requires retaining the original chat and recognising when it is appropriate to continue.</p></section>
-      <section id="contribution"><h2 data-reveal>What the project does</h2><p>Users explicitly arm conversations. The app waits for fresh included usage and checks the state of the conversation before attempting to resume it.</p><p>The desktop interface surfaces the queue, recovery state, and a timeline, including cases where recovery pauses for review.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>A usage limit can interrupt a long-running Codex task. A useful recovery tool needs to identify the original chat, wait for an available allowance and show what happened when it tried to continue.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I built the recovery workflow around an explicit opt-in for each chat. The desktop interface shows the queue, allowance status and the timeline of recovery attempts.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-
+    <h3>Usage-aware continuation in the original chat</h3><p>The app waits for fresh included usage and checks the state of each armed chat before attempting to resume. The recovery timeline records progress and surfaces attempts that pause for review.</p><h3>Desktop status and package verification</h3><p>I exposed the queue and per-chat recovery state in the desktop interface. The packaged installer and GUI are checked using isolated test data, and the project documents a separate live continuation check.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>Python</li><li>Tk</li><li>Local state</li><li>Desktop packaging</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The project documents live continuation on Ubuntu with Codex runtime 0.166. Its packaged installer and GUI checks use isolated test data.</p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The project records live continuation in the original chat on Ubuntu with Codex runtime 0.166. The dashboard screenshot illustrates the queue and recovery details using demonstration data.</p>
         <p><a class="text-link" href="#gallery">See project media</a></p>
         <ul class="case-sources"><li><a href="https://manouselis.github.io/codex-auto-resume/">Visit the project site</a></li><li><a href="https://github.com/Manouselis/codex-auto-resume">View the source code</a></li><li><a href="https://github.com/Manouselis/codex-auto-resume/blob/main/docs/TESTING.md">Read the verification notes</a></li></ul>
       </section>

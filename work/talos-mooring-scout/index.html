@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TALOS / Mooring Scout | Pantelis Manouselis</title>
-  <meta name="description" content="I built a position controller for a simulated BlueROV2 and integrated underwater sensors for a robot that inspects floating solar moorings.">
+  <meta name="description" content="I implemented cascaded position control for a simulated BlueROV2 and integrated acoustic velocity sensing for the physical inspection robot.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="TALOS / Mooring Scout | Pantelis Manouselis">
-  <meta property="og:description" content="I built a position controller for a simulated BlueROV2 and integrated underwater sensors for a robot that inspects floating solar moorings.">
+  <meta property="og:description" content="I implemented cascaded position control for a simulated BlueROV2 and integrated acoustic velocity sensing for the physical inspection robot.">
   <link rel="canonical" href="https://manouselis.github.io/work/talos-mooring-scout/">
   <meta property="og:url" content="https://manouselis.github.io/work/talos-mooring-scout/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -44,7 +44,7 @@
         <p class="case-subtitle">Navigation and sensing for underwater inspection</p>
         <a class="text-link case-gallery-link" href="#gallery">See project media</a>
       </div>
-      <figure class="case-cover case-player" id="lead-media"><video controls playsinline loading="lazy" preload="none" poster="../../media/talos-position-control.webp" aria-label="BlueROV2 position control in Gazebo">
+      <figure class="case-cover case-player" id="media-bluerov-sitl"><video controls playsinline loading="lazy" preload="none" poster="../../media/talos-position-control.webp" aria-label="BlueROV2 position control in Gazebo">
       <source src="../../media/talos-position-control.mp4" type="video/mp4">
 
       <a href="../../media/talos-position-control.mp4">Open BlueROV2 position control in Gazebo</a>
@@ -54,18 +54,18 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a><a href="#gallery">Gallery</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a><a href="#gallery">Gallery</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>Floating solar arrays are anchored by mooring lines that need regular inspection. Mooring Scout is a remotely operated underwater vehicle developed to inspect those lines. My work focused on a navigation prototype and on bringing velocity measurements and sonar into the development stack.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I implemented the C++ position loop in ROS 2, checked coordinate frames in simulation and on the physical BlueROV2, and developed the ROS 2 driver integration for its Water Linked DVL A50. I also supported field testing and supervised a master’s student working on the robot’s digital twin.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>Floating solar arrays are held in place by mooring lines that need regular inspection. The Mooring Scout team developed a tethered BlueROV2 inspection platform for that work. My part addressed the navigation software and underwater sensing needed to make the platform easier to develop and test.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I developed a C++ position controller in ROS 2 on top of the existing velocity loop, brought up the Water Linked DVL A50 and checked the frame relationships for its physical integration.</p><p>I worked on sonar data acquisition and visualization, helped with the physical integration tests and supervised a master’s student working on the robot’s digital twin and autonomy.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Cascaded position and velocity control</h3><p>I wrote an outer loop that turns position error into a velocity reference for the existing inner controller. I used a software-in-the-loop Gazebo setup to exercise the loop and check how the controller converted between world and vehicle frames.</p><h3>Velocity and sonar on the physical ROV</h3><p>I brought the DVL A50’s acoustic velocity measurements into ROS 2 and checked their coordinate frame. During sonar bring-up, I traced a freezing display to an interruption in sensor communication. After a firmware update, the feed stayed responsive in the follow-up check.</p><p><a class="text-link" href="#media-underwater-line">Mooring line through the ROV camera</a></p>
+    <h3>Cascaded position control for BlueROV2</h3><p>I implemented the outer loop that converts position error into a velocity reference for the existing inner controller. I used the BlueROV2 software-in-the-loop setup in Gazebo to check the world-to-vehicle frame conversion and exercise the approach to a mock mooring line.</p><p><a class="text-link" href="#media-bluerov-sitl">BlueROV2 position control in Gazebo</a></p><h3>Acoustic velocity and sonar integration on the ROV</h3><p>I integrated DVL A50 velocity measurements into ROS 2, checked the sensor frame and recorded physical data for review. I also brought up the sonar visualization and helped the team collect test-line returns for offline analysis.</p><p><a class="text-link" href="#media-underwater-line">Mooring line through the ROV camera</a></p>
     <ul class="tools-list" aria-label="Tools and methods"><li>C++</li><li>ROS 2</li><li>Gazebo</li><li>BlueROV2</li><li>ArduSub</li><li>Doppler velocity log</li><li>Imaging sonar</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The Gazebo recording shows the simulated BlueROV2 moving towards and along the mock mooring line. On the physical platform I brought up the velocity sensor and helped the team collect sonar returns from a test line for offline analysis. The team demonstrated the remotely operated inspection platform in Alqueva, Portugal.</p>
-        <p><a class="text-link" href="#lead-media">Watch the lead video</a></p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The simulated BlueROV2 approaches the mock mooring line and changes depth alongside it. On the physical platform I brought up the DVL and worked with the team on sonar returns. The field recording from Alqueva shows the remotely operated platform and how briefly a line can be seen in turbid water.</p>
+        <ul class="case-sources"><li><a class="text-link" href="#media-bluerov-sitl">BlueROV2 position control in Gazebo</a></li><li><a class="text-link" href="#media-underwater-line">Mooring line through the ROV camera</a></li></ul>
         <ul class="case-sources"><li><a href="https://talosproject.eu/news/talos-drones-robots-ai-solar-plant-maintenance/">TALOS Open Call project results</a></li><li><a href="https://www.linkedin.com/posts/smart-research-group_submarine-underwaterrobotics-smartrobotics-activity-7447552218557202432-2Pi-">SMART’s field report from Alqueva</a></li></ul>
       </section>
       <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><img src="../../media/talos-bluerov-physical.webp" alt="A blue and black underwater inspection robot on a dock with its yellow tether coiled beside it." loading="lazy" decoding="async"><figcaption><strong>The physical BlueROV2</strong><p>The tethered inspection vehicle on a dock beside the water.</p>
@@ -86,8 +86,8 @@
     </article>
   </div>
   <nav class="shell case-navigation" aria-label="More projects">
-    <a class="text-link" rel="prev" href="../../work/beethoven-chip/">Previous project · Beethoven CHIP</a>
-    <a class="text-link" rel="next" href="../../work/purple-nectar/">Next project · Purple NECtar · CHASER</a>
+    <a class="text-link" rel="prev" href="../../work/purple-nectar/">Previous project · Purple NECtar · CHASER</a>
+    <a class="text-link" rel="next" href="../../work/beethoven-chip/">Next project · Beethoven CHIP</a>
   </nav>
 </main>
 

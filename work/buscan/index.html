@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BUSCAN | Pantelis Manouselis</title>
-  <meta name="description" content="For a drone-based bus inspection study, I developed a DJI-to-ROS 2 bridge for video and telemetry and worked on waypoint tooling and field trials.">
+  <meta name="description" content="I built an Android-to-ROS 2 bridge that exposes DJI camera and flight data, and developed waypoint tooling for bus inspection trials.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="BUSCAN | Pantelis Manouselis">
-  <meta property="og:description" content="For a drone-based bus inspection study, I developed a DJI-to-ROS 2 bridge for video and telemetry and worked on waypoint tooling and field trials.">
+  <meta property="og:description" content="I built an Android-to-ROS 2 bridge that exposes DJI camera and flight data, and developed waypoint tooling for bus inspection trials.">
   <link rel="canonical" href="https://manouselis.github.io/work/buscan/">
   <meta property="og:url" content="https://manouselis.github.io/work/buscan/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -44,7 +44,7 @@
         <p class="case-subtitle">A DJI-to-ROS 2 bridge for drone-based bus inspection</p>
         <a class="text-link case-gallery-link" href="#gallery">See project media</a>
       </div>
-      <figure class="case-cover case-player" id="lead-media"><video controls playsinline loading="lazy" preload="none" poster="../../media/buscan-waypoint.webp" aria-label="Waypoint tracking">
+      <figure class="case-cover case-player" id="media-waypoint-trial"><video controls playsinline loading="lazy" preload="none" poster="../../media/buscan-waypoint.webp" aria-label="Waypoint tracking">
       <source src="../../media/buscan-waypoint.mp4" type="video/mp4">
 
       <a href="../../media/buscan-waypoint.mp4">Open Waypoint tracking</a>
@@ -54,21 +54,21 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a><a href="#gallery">Gallery</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a><a href="#gallery">Gallery</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>BUSCAN is a Saxion-led proof of concept for scanning the outside of buses with drones and computer vision. A drone can capture areas that are hard to see from the ground, such as the roof. To develop and test that workflow, the team needed the drone’s video, gimbal data and flight telemetry available together in ROS 2.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I built and documented the Android application and Linux receiver that bring DJI camera and flight data into ROS 2. I also developed tooling for preparing and inspecting waypoint missions and contributed to the team’s flight tests.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>BUSCAN explored how a drone could inspect the exterior of a bus, including roof areas that are hard to see from the ground. Research software needed access to the DJI video, gimbal data and flight telemetry in the same ROS 2 environment used for waypoint missions and replay.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I built the Android application and Linux receiver that connect DJI Mobile SDK 4 to ROS 2. I developed tools for preparing and inspecting waypoint missions and documented how to reproduce the data flow without needing the aircraft.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Bridging two environments</h3><p>The Android application receives video and aircraft data through the DJI Mobile SDK. The Linux receiver makes video and telemetry available in ROS 2 so developers can inspect them together.</p><h3>Replaying a bench test</h3><p>I documented and recorded a replay so developers could inspect the camera feed alongside zoom and field-of-view data without a connected aircraft.</p>
+    <h3>DJI video and telemetry bridge to ROS 2</h3><p>I implemented the Android and Linux sides of the bridge. The Android app receives the video and flight information from the DJI SDK. The Linux receiver makes camera, gimbal and aircraft data available together for ROS 2 development and recording.</p><p><a class="text-link" href="#media-bridge-replay">Bench replay</a></p><h3>Waypoint tooling and flight trials</h3><p>I developed tools for preparing and inspecting waypoint missions and contributed to the team’s field flights. The public clip shows the DJI aircraft following a ROS 2 waypoint sequence during the July 2026 trial.</p><p><a class="text-link" href="#media-waypoint-trial">Waypoint tracking</a></p>
     <ul class="tools-list" aria-label="Tools and methods"><li>ROS 2</li><li>DJI Mobile SDK</li><li>Android</li><li>H.264</li><li>ROS bags</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The public field clip shows a DJI aircraft following ROS 2 waypoints autonomously under weak GPS reception. The bench replay shows the video and telemetry path on a separate recorded run.</p>
-        <p><a class="text-link" href="#lead-media">Watch the lead video</a></p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The July field recording shows autonomous waypoint following with weak GPS reception. In a separate bench replay, camera zoom changes alongside the zoom and field-of-view telemetry arriving in ROS 2. That replay gives developers a way to check the bridge using recorded inputs.</p>
+        <ul class="case-sources"><li><a class="text-link" href="#media-waypoint-trial">Waypoint tracking</a></li><li><a class="text-link" href="#media-bridge-replay">Bench replay</a></li></ul>
         <ul class="case-sources"><li><a href="https://manouselis.github.io/dji_ros2_bridge/">Public project and demonstrations</a></li><li><a href="https://github.com/Manouselis/dji_ros2_bridge">Source repository</a></li><li><a href="https://www.sia-projecten.nl/project/buscan">BUSCAN project description from Regieorgaan SIA</a></li></ul>
       </section>
-      <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><video controls playsinline loading="lazy" preload="none" poster="../../media/buscan-replay.webp" aria-label="Bench replay">
+      <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item" id="media-bridge-replay"><video controls playsinline loading="lazy" preload="none" poster="../../media/buscan-replay.webp" aria-label="Bench replay">
       <source src="../../media/buscan-replay.mp4" type="video/mp4">
 
       <a href="../../media/buscan-replay.mp4">Open Bench replay</a>
@@ -82,7 +82,7 @@
     </article>
   </div>
   <nav class="shell case-navigation" aria-label="More projects">
-    <a class="text-link" rel="prev" href="../../work/riwo-navigation/">Previous project · Agricultural AGV navigation</a>
+    <a class="text-link" rel="prev" href="../../work/agribrain/">Previous project · AgriBrain</a>
     <a class="text-link" rel="next" href="../../work/epr/">Next project · EPR</a>
   </nav>
 </main>

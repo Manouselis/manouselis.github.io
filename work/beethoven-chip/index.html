@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beethoven CHIP | Pantelis Manouselis</title>
-  <meta name="description" content="On Aletta, a Unitree G1, I aligned robot state and RGB-D data and built a local interface for visual questions and scene descriptions.">
+  <meta name="description" content="I built on-device perception on Aletta, relating camera depth to the humanoid’s hands and letting operators ask questions about the scene.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Beethoven CHIP | Pantelis Manouselis">
-  <meta property="og:description" content="On Aletta, a Unitree G1, I aligned robot state and RGB-D data and built a local interface for visual questions and scene descriptions.">
+  <meta property="og:description" content="I built on-device perception on Aletta, relating camera depth to the humanoid’s hands and letting operators ask questions about the scene.">
   <link rel="canonical" href="https://manouselis.github.io/work/beethoven-chip/">
   <meta property="og:url" content="https://manouselis.github.io/work/beethoven-chip/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -54,18 +54,18 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a><a href="#gallery">Gallery</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a><a href="#gallery">Gallery</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>The perception work on Aletta, a Unitree G1 humanoid, explored how the robot could locate its hands and nearby objects and answer questions about what it sees. The software had to relate what the depth camera saw to the positions of the robot’s joints and hands.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I combined encoder feedback, robot kinematics and RealSense depth data in ROS 2. On the physical G1, I checked hand localization in the camera frame and used depth measurements to estimate the visible surface of a box.</p><p>I brought up the Jetson Thor and built a local browser application for visual questions, structured scene descriptions and logging. I also prototyped spoken questions and hands-free interaction.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>Aletta, a Unitree G1 humanoid, needs to relate its own hand position to the objects its camera sees. This work brought together the robot’s joint state, depth camera and onboard computing, then exposed the scene to an operator through a local interface.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I integrated encoder feedback, robot kinematics and RealSense RGB-D data in ROS 2. I used the resulting transforms to locate Aletta’s hands in the camera frame and estimate the visible surface of a box using depth.</p><p>I brought up Jetson Thor on the G1 and built a local visual-question application that produces structured descriptions and logs responses. I also prototyped spoken questions and hands-free interaction.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>From encoders to the camera view</h3><p>I combined encoder feedback, robot kinematics, and RealSense RGB-D data through ROS 2. I compared the physical robot with its RViz representation during transform checks and investigated intermittent depth artefacts.</p><p><a class="text-link" href="#media-encoder-check">Comparing Aletta’s arm motion with RViz</a></p><h3>An interface for visual questions</h3><p>I integrated the Jetson Thor on the G1 EDU and built a local browser application that returned structured scene descriptions and logged its outputs. I prototyped speech and hands-free interaction on top of that workflow.</p><h3>Motion-policy comparison in simulation</h3><p>In a separate study, I compared nine saved motion-policy checkpoints on the same simulated movement scenarios and reviewed replay footage to check where the robot lost the intended motion.</p>
+    <h3>Camera-frame hand localization and 3D surface estimation</h3><p>I projected the hand position from encoder feedback and the kinematic model into the RGB-D camera view. I compared the physical robot with its reconstructed pose in RViz, checked color and depth alignment, and used aligned depth samples to estimate an object’s visible surface.</p><p><a class="text-link" href="#media-encoder-check">Comparing Aletta’s arm motion with RViz</a></p><h3>On-device visual questions and voice interaction</h3><p>I built a browser interface for sending a camera frame and a question to a local vision-language model on the G1’s Jetson Thor. Its structured responses and logs made scene descriptions repeatable to inspect. I added a prototype for speech input and hands-free questions.</p><h3>Comparing learned motion policies</h3><p>In a separate study, I evaluated nine saved motion-policy checkpoints on the same simulated motions and reviewed their replays to compare how closely they reproduced the intended movement.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>ROS 2</li><li>Unitree G1</li><li>RealSense RGB-D</li><li>Jetson Thor</li><li>Vision-language models</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The result was an on-robot perception prototype and a local user interface. The motion-policy evaluation was a separate simulation study.</p>
-        <p><a class="text-link" href="#media-encoder-check">Watch the lead video</a></p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The synchronized physical and RViz recordings show the encoder and transform check on Aletta. The depth experiments exercised hand localization and surface estimation on hardware, and the local interface returned structured scene descriptions. The motion-policy study evaluated checkpoint behavior in simulation.</p>
+        <ul class="case-sources"><li><a class="text-link" href="#media-encoder-check">Comparing Aletta’s arm motion with RViz</a></li></ul>
         <ul class="case-sources"><li><a href="https://www.saxion.edu/news/2026/september/opening-saxion-academic-year-2026-2027-into-the-future-with-erasmus-and-robot-aletta">Saxion’s introduction to Aletta</a></li></ul>
       </section>
       <section id="gallery"><h2 data-reveal>Gallery</h2><div class="gallery"><figure class="gallery-item"><div class="published-media" data-published-media>
@@ -76,8 +76,8 @@
     </article>
   </div>
   <nav class="shell case-navigation" aria-label="More projects">
-    <a class="text-link" rel="prev" href="../../work/charisma/">Previous project · CHARISMA</a>
-    <a class="text-link" rel="next" href="../../work/talos-mooring-scout/">Next project · TALOS / Mooring Scout</a>
+    <a class="text-link" rel="prev" href="../../work/talos-mooring-scout/">Previous project · TALOS / Mooring Scout</a>
+    <a class="text-link" rel="next" href="../../work/agribrain/">Next project · AgriBrain</a>
   </nav>
 </main>
 

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Transportation-mode recognition | Pantelis Manouselis</title>
-  <meta name="description" content="I compared early and late fusion of smartphone motion and location data for classifying transportation modes.">
+  <meta name="description" content="I compared two neural fusion architectures for recognizing transportation modes from smartphone accelerometer and GPS data.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Transportation-mode recognition | Pantelis Manouselis">
-  <meta property="og:description" content="I compared early and late fusion of smartphone motion and location data for classifying transportation modes.">
+  <meta property="og:description" content="I compared two neural fusion architectures for recognizing transportation modes from smartphone accelerometer and GPS data.">
   <link rel="canonical" href="https://manouselis.github.io/work/transportation-thesis/">
   <meta property="og:url" content="https://manouselis.github.io/work/transportation-thesis/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -49,17 +49,17 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>My diploma thesis investigated whether a phone could identify how someone was travelling from its motion sensors and GPS. Those sensors describe different parts of the trip, so I tested where in the model to combine their information.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I investigated early and late fusion of smartphone IMU and GPS data using CNN and LSTM architectures.</p><p>I used the two fusion approaches to study how complementary signals can be combined in a classification pipeline.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>Phone motion and GPS measurements capture different aspects of a trip. My diploma thesis tested how combining these signals at different points in a neural network affects classification of the transportation mode.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I developed and compared early- and late-fusion classifiers. The architectures used a CNN for the faster IMU stream and an LSTM for the slower GPS stream.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Two fusion points</h3><p>I compared combining smartphone motion and location streams before inference with combining outputs from separate models.</p>
+    <h3>Early fusion of motion and location data</h3><p>I combined information from the two sensor streams before the final classification stage so the model could learn from their joint representation.</p><h3>Late fusion of independent predictions</h3><p>I also implemented a late-fusion comparison that combines predictions after processing the streams separately. This gave me a way to compare where the model benefits from bringing the signals together.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>Sensor fusion</li><li>CNN</li><li>LSTM</li><li>IMU</li><li>GPS</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The thesis compared combining motion and location inputs before inference with combining predictions from separate models.</p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The thesis produced two classification pipelines for the same transportation-mode task. The comparison examined how to use complementary measurements sampled at different rates.</p>
 
 
       </section>

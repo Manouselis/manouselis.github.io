@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IFEX | Pantelis Manouselis</title>
-  <meta name="description" content="I developed the load-cell acquisition software and helped calibrate the force measurement setup for repeated tests.">
+  <meta name="description" content="I built and calibrated the load-cell measurement workflow used to compare force traces from repeated IFEX firefighting tests.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="IFEX | Pantelis Manouselis">
-  <meta property="og:description" content="I developed the load-cell acquisition software and helped calibrate the force measurement setup for repeated tests.">
+  <meta property="og:description" content="I built and calibrated the load-cell measurement workflow used to compare force traces from repeated IFEX firefighting tests.">
   <link rel="canonical" href="https://manouselis.github.io/work/ifex/">
   <meta property="og:url" content="https://manouselis.github.io/work/ifex/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -54,18 +54,18 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#gallery">Lead video</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#gallery">Lead video</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>The team needed a repeatable way to measure the force from a short water discharge. A load-cell voltage trace had to be checked against a reference before it could be interpreted as force.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I set up the load-cell signal acquisition and wrote Python software to zero the offset, plot the signal live and save the traces for analysis.</p><p>I helped calibrate the sensor against a reference compression machine at TPAC and reviewed repeated measurements with the team.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>The IFEX team needed comparable measurements of the force produced by a short firefighting water discharge. The measurement chain had to capture a rapid change in load-cell voltage and translate the recorded signal into force.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I set up the National Instruments DAQ, wrote the Python acquisition software and took part in the reference calibration at TPAC. I reviewed the resulting traces with the team across repeated tests.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Acquiring and checking the signal</h3><p>I used a National Instruments DAQ to record the load-cell voltage. The live plot helped check the baseline during bench setup, and the CSV export let us compare trials afterward.</p><h3>Calibrating against a reference</h3><p>We compared the load-cell voltage with the applied force from the reference compression machine. I used a least-squares fit to convert the recorded voltage into force for the test analysis.</p>
+    <h3>Load-cell acquisition and trace recording</h3><p>I built the acquisition workflow to zero the offset, plot the live signal and save the voltage traces as CSV. The live plot helped check the baseline during setup and the saved traces supported repeat comparisons.</p><h3>Reference calibration and voltage-to-force conversion</h3><p>We used a reference compression machine at TPAC to compare applied force with the load-cell signal. I fitted the voltage-to-force conversion by least squares and used it to review the recorded tests.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>Load cells</li><li>National Instruments DAQ</li><li>Python</li><li>Calibration</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>The slow-motion footage shows one discharge from the team’s test rig. I used the recorded load-cell traces for the force comparisons.</p>
-        <p><a class="text-link" href="#gallery">Watch the lead video</a></p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>The setup produced calibrated force traces for comparing individual discharges and checking consistency across runs. The slow-motion clip shows a single discharge from the team rig, the event the measurement workflow was built to capture.</p>
+        <ul class="case-sources"><li><a class="text-link" href="#gallery">A single water discharge in slow motion</a></li></ul>
 
       </section>
 

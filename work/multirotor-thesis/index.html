@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aerodynamic interference in multirotor flight | Pantelis Manouselis</title>
-  <meta name="description" content="I combined physics and machine learning to model multirotor aerodynamic interference, then evaluated the model on stationary laboratory data.">
+  <meta name="description" content="I built a hybrid aerodynamic model for the OmniMorph and measured its prediction error against a physics-only baseline.">
   <meta name="theme-color" content="#f6f7f4">
 
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aerodynamic interference in multirotor flight | Pantelis Manouselis">
-  <meta property="og:description" content="I combined physics and machine learning to model multirotor aerodynamic interference, then evaluated the model on stationary laboratory data.">
+  <meta property="og:description" content="I built a hybrid aerodynamic model for the OmniMorph and measured its prediction error against a physics-only baseline.">
   <link rel="canonical" href="https://manouselis.github.io/work/multirotor-thesis/">
   <meta property="og:url" content="https://manouselis.github.io/work/multirotor-thesis/">
   <meta property="og:image" content="https://manouselis.github.io/assets/social-editorial.png">
@@ -50,19 +50,19 @@
   </section>
   <div class="shell case-layout">
     <aside class="case-index">
-      <nav aria-label="On this page" data-section-nav><a href="#gallery">Project media</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Evidence</a></nav>
+      <nav aria-label="On this page" data-section-nav><a href="#gallery">Project media</a><a href="#overview">Overview</a><a href="#contribution">My role</a><a href="#approach">Technical approach</a><a href="#evidence">Validation and outcomes</a></nav>
     </aside>
     <article class="case-story">
-      <section id="overview"><h2 data-reveal>Overview</h2><p>Rotors on a multirotor platform can affect one another aerodynamically. Modelling those interactions is important when estimating the forces and torques that the platform generates.</p></section>
-      <section id="contribution"><h2 data-reveal>My role</h2><p>I developed the hybrid model during my master’s work and wrote MATLAB scripts to align the lab measurements and compare predictions with measured forces and torques.</p></section>
+      <section id="overview"><h2 data-reveal>Overview</h2><p>The rotors of an omnidirectional multicopter interact aerodynamically. On the OmniMorph, different rotor configurations change those interactions, making it difficult for a simplified physics model to predict the forces and torques from the full platform.</p></section>
+      <section id="contribution"><h2 data-reveal>My role</h2><p>I built the hybrid aerodynamic model for my University of Twente thesis and wrote the MATLAB processing scripts to align lab measurements, calculate forces and torques, and compare the predictions with experiment data.</p></section>
 
       <section id="approach"><h2 data-reveal>Technical approach</h2>
-    <h3>Hybrid model</h3><p>The model combines a partial physics calculation with temporal convolutional and LSTM components that learn patterns from the measured data.</p>
+    <h3>Hybrid physics and temporal neural modelling</h3><p>I combined a partial-physics calculation with a temporal convolutional network and LSTM components to model effects missing from the simplified aerodynamics. I used the same laboratory measurements to evaluate the learned and physics-based approaches.</p><h3>Force and torque validation against laboratory measurements</h3><p>I used the synchronized OmniMorph data to compare measured forces and torques with the model predictions and quantify error against a physics-only baseline.</p>
     <ul class="tools-list" aria-label="Tools and methods"><li>Aerial robotics</li><li>Hybrid modelling</li><li>TCN–LSTM</li><li>Model evaluation</li></ul>
   </section>
-      <section id="evidence"><h2 data-reveal>Evidence</h2><p>I evaluated the approach on stationary laboratory experiments. The thesis announcement gives the title, research context, and assessment.</p>
+      <section id="evidence"><h2 data-reveal>Validation and outcomes</h2><p>On the stationary laboratory experiments reported in thesis Table 4.10, the hybrid TCN achieved 0.34% mean absolute percentage error for thrust magnitude, compared with 9.14% for the physics-only IU-PP model. The comparison measures prediction performance in that stationary setup.</p>
         <p><a class="text-link" href="#gallery">See project media</a></p>
-        <ul class="case-sources"><li><a href="https://www.linkedin.com/posts/manouselis_universityoftwente-msc-robotics-activity-7270099465481469953--YVR">Read my thesis announcement</a></li><li><a href="https://autoassess.eu/about/">About AUTOASSESS</a></li><li><a href="https://doi.org/10.1007/s10846-024-02054-x">OmniMorph hardware figure source</a></li><li><a href="https://creativecommons.org/licenses/by/4.0/">Figure license (CC BY 4.0)</a></li></ul>
+        <ul class="case-sources"><li><a href="https://www.linkedin.com/posts/manouselis_universityoftwente-msc-robotics-activity-7270099465481469953--YVR">Read my thesis announcement</a></li><li><a href="https://cordis.europa.eu/project/id/101120732">About AUTOASSESS</a></li><li><a href="https://doi.org/10.1007/s10846-024-02054-x">OmniMorph hardware figure source</a></li><li><a href="https://creativecommons.org/licenses/by/4.0/">Figure license (CC BY 4.0)</a></li></ul>
       </section>
 
     </article>
