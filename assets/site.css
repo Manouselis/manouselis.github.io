@@ -259,6 +259,7 @@ section[id], #main { scroll-margin-top: 1rem; }
 }
 @media (max-width: 40rem) {
   .project-grid, .grid-two, .skills-grid, .experience-section, .gallery { grid-template-columns: minmax(0, 1fr); }
+  #media-gasunie-field-photo img { aspect-ratio: 11 / 12; }
   .site-nav a { font-size: .875rem; }
   .hero-role { font-size: .86rem; }
 }
